@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory Control · Vidhika Industries · demo</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<div class="wrap">
+  <div class="page-head">
+    <div class="crumb"><a href="../index.html">Portfolio</a> / Project 7</div>
+    <h1>Inventory Planning for a Handmade Paper Manufacturer</h1>
+    <p>Two stock layers (raw materials, finished paper products), FIFO ageing, reorder points predicted from past usage, suggested purchase and production quantities, ABC classes, and a list of what is stuck or has run out.</p>
+    <div class="synthetic"><b>Synthetic data</b> · as of <span id="asof"></span>. 18 months of purchases, production batches and sales are simulated, with five faults planted on purpose.</div>
+  </div>
+  <div class="grid g3" id="kpis"></div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Weekly sales vs production · last 52 weeks</h3><div id="wk"></div><div class="muted" style="font-size:12px">Both peak before Diwali and the wedding season.</div></div>
+    <div class="card"><h3>How old is the stock (by value)</h3><div id="age"></div>
+      <h3 style="margin-top:20px">ABC classes · yearly consumption value</h3><div id="abc"></div></div>
+  </div>
+
+  <div class="tabs" id="tabs"><button class="on" data-t="re">Reorder now</button><button data-t="all">All stock</button><button data-t="slow">Slow and dead</button><button data-t="so">Stock-outs</button><button data-t="how">How it is calculated</button></div>
+  <div class="controls" id="ctl"></div>
+  <div id="pane"></div>
+  <footer>Code: <code>projects/07-vidhika-inventory/inventory.py</code> (simulation, FIFO lots, reorder points, ABC, ageing). Standard library only.</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script>
+mountNav("07-inventory");
+let D, tab = "re", fType = "All", fStat = "All", q = "";
+const sCls = { "Healthy": "ok", "Low cover": "bad", "Stockout": "bad", "Below reorder": "warn", "Excess cover": "blue", "Dead stock": "gray" };
+const qty = (v, u) => num(v) + " " + u;
+const COLS = {
+  re: [{ h: "Code", k: "code", cls: "mono" }, { h: "Item", k: "name" }, { h: "Type", k: "type" }, { h: "Status", f: r => badge(r.status, sCls[r.status]), csv: r => r.status },
+    { h: "On hand", n: 1, f: r => qty(r.onhand, r.unit), csv: r => r.onhand }, { h: "On order", n: 1, f: r => qty(r.onorder, r.unit), csv: r => r.onorder },
+    { h: "Use / day", n: 1, f: r => r.use_day, csv: r => r.use_day }, { h: "Days of cover", n: 1, f: r => r.cover == null ? "-" : r.cover, csv: r => r.cover },
+    { h: "Reorder point", n: 1, f: r => num(r.rop), csv: r => r.rop }, { h: "Suggested order", n: 1, f: r => `<b>${qty(r.suggest, r.unit)}</b>`, csv: r => r.suggest },
+    { h: "Value of order", n: 1, f: r => inr(r.suggest * r.cost), csv: r => Math.round(r.suggest * r.cost) }],
+  all: [{ h: "Code", k: "code", cls: "mono" }, { h: "Item", k: "name" }, { h: "Type", k: "type" }, { h: "Class", f: r => badge(r.abc, r.abc === "A" ? "ok" : r.abc === "B" ? "blue" : "gray") },
+    { h: "Status", f: r => badge(r.status, sCls[r.status]) }, { h: "On hand", n: 1, f: r => qty(r.onhand, r.unit) }, { h: "Cover (days)", n: 1, f: r => r.cover == null ? "-" : r.cover },
+    { h: "Unit cost", n: 1, f: r => "₹" + r.cost }, { h: "Stock value", n: 1, f: r => inr(r.value) },
+    { h: "Age 0-30 / 31-90 / 91-180 / 180+", n: 1, f: r => [r.age["0-30"], r.age["31-90"], r.age["91-180"], r.age["180+"]].map(v => num(v)).join(" / ") }]
+};
+function rows() {
+  let r = D.items;
+  if (tab === "re") r = r.filter(i => i.suggest > 0 || ["Low cover", "Stockout", "Below reorder"].includes(i.status)).sort((a, b) => (["Stockout", "Low cover", "Below reorder"].indexOf(b.status) + 1) - (["Stockout", "Low cover", "Below reorder"].indexOf(a.status) + 1) || (a.cover ?? 9e9) - (b.cover ?? 9e9));
+  if (tab === "all") r = r.slice().sort((a, b) => b.value - a.value);
+  return r.filter(i => (fType === "All" || i.type === fType) && (fStat === "All" || i.status === fStat) && (!q || (i.name + i.code).toLowerCase().includes(q)));
+}
+function controls() {
+  const t = ["All", "Raw material", "Finished"], s = ["All", "Healthy", "Low cover", "Below reorder", "Excess cover", "Dead stock"];
+  $("#ctl").innerHTML = (tab === "re" || tab === "all") ? `<label>Type <select id="ft">${t.map(x => `<option ${x === fType ? "selected" : ""}>${x}</option>`).join("")}</select></label>` +
+    (tab === "all" ? `<label>Status <select id="fs">${s.map(x => `<option ${x === fStat ? "selected" : ""}>${x}</option>`).join("")}</select></label>` : "") +
+    `<input type="search" id="fq" placeholder="Search item" value="${esc(q)}">` + (tab === "re" ? `<button id="csv" class="primary">Download purchase list (CSV)</button>` : "") : "";
+  const g = id => $("#" + id);
+  g("ft") && (g("ft").onchange = e => { fType = e.target.value; pane(); });
+  g("fs") && (g("fs").onchange = e => { fStat = e.target.value; pane(); });
+  g("fq") && (g("fq").oninput = e => { q = e.target.value.toLowerCase(); pane(); });
+  g("csv") && (g("csv").onclick = () => downloadCSV("reorder_list.csv", COLS.re, rows()));
+}
+function pane() {
+  const el = $("#pane");
+  if (tab === "re") { const r = rows(); el.innerHTML = `<div class="muted" style="margin-bottom:8px">${r.length} items need an order or attention. Suggested order brings stock up to the reorder point plus 30 days of use.</div><div id="t"></div>`; table($("#t"), COLS.re, r); }
+  else if (tab === "all") table(el, COLS.all, rows());
+  else if (tab === "slow") {
+    const dead = D.items.filter(i => ["Dead stock", "Excess cover"].includes(i.status)).sort((a, b) => b.value - a.value);
+    el.innerHTML = `<div class="grid g2"><div class="card"><h3>Cash tied up</h3><div id="sl"></div></div><div class="card"><h3>What to do</h3><ul style="margin:0;padding-left:18px">
+      <li><b>Dead stock</b>: no use in 60 days. Sell off, return to the supplier, or write down. Do not reorder.</li>
+      <li><b>Excess cover</b>: more than ${D.method.cover_excess} days of use on hand. Pause purchasing until cover falls.</li>
+      <li><b>Old lots</b>: value older than 180 days is shown in the age chart above.</li></ul></div></div><div id="t" style="margin-top:14px"></div>`;
+    hBars($("#sl"), dead.map(i => ({ label: i.name, value: i.value, color: i.status === "Dead stock" ? "#94a3b8" : "#4f46e5" })), { fmt: inr });
+    table($("#t"), [{ h: "Item", k: "name" }, { h: "Status", f: r => badge(r.status, sCls[r.status]) }, { h: "On hand", n: 1, f: r => qty(r.onhand, r.unit) }, { h: "Cover (days)", n: 1, f: r => r.cover == null ? "no use" : r.cover }, { h: "Value", n: 1, f: r => inr(r.value) }], dead);
+  } else if (tab === "so") {
+    el.innerHTML = `<div class="card"><h3>Finished items that ran out most often</h3><div class="muted" style="font-size:13px;margin-bottom:8px">A day counts when demand was higher than stock. Lost value = unmet units x selling price. Last 18 months.</div><div id="t"></div></div>`;
+    table($("#t"), [{ h: "Item", k: "name" }, { h: "Days out of stock", n: 1, k: "days" }, { h: "Units not supplied", n: 1, f: r => num(r.lost_units) }, { h: "Sales lost", n: 1, f: r => inr(r.lost_value) }, { h: "Last time", k: "last" }], D.stockouts);
+  } else el.innerHTML = `<div class="card"><h3>Method</h3><table><tbody>
+    <tr><td><b>Reorder point</b></td><td>${esc(D.method.rop)}</td></tr><tr><td><b>Suggested order</b></td><td>${esc(D.method.suggest)}</td></tr>
+    <tr><td><b>Dead stock</b></td><td>${esc(D.method.dead)}</td></tr><tr><td><b>Raw-material use</b></td><td>Derived from finished-goods sales through each product's bill of materials (paper, handle tape, eyelets, glue, stickers).</td></tr>
+    <tr><td><b>Age</b></td><td>FIFO: the oldest lots are used first, so what remains is the newest or the unsold.</td></tr>
+    <tr><td><b>ABC</b></td><td>Items ranked by yearly consumption value inside each layer. A = the first 80%, B = the next 15%, C = the last 5%.</td></tr>
+    <tr><td><b>Faults planted</b></td><td>(1) one bag size with a reorder level set far too low; (2) seed paper that stopped selling; (3) velvet ribbon bought for a one-off job; (4) jute cord over-bought; (5) an art-card supplier delay that held up boxes and bags.</td></tr></tbody></table></div>`;
+  controls();
+}
+(async () => {
+  D = await loadJSON("inventory.json"); const K = D.kpis;
+  $("#asof").textContent = D.asof;
+  $("#kpis").innerHTML = [["Stock value", inrK(K.stock_value), `raw ${inrK(K.raw_value)} · finished ${inrK(K.fg_value)}`, ""], ["Needs action now", K.below, "low cover, below reorder or out", K.below ? "bad" : "ok"],
+    ["Suggested purchase / production", inrK(K.order_value), "at cost, to restore cover", ""], ["Dead stock", inrK(K.dead_value), "no use in 60 days", "warn"],
+    ["Fill rate · last 90 days", K.fill_rate + "%", "units supplied vs demanded", K.fill_rate < 97 ? "warn" : "ok"], ["Older than 180 days", inrK(K.old_value), "of stock value", "warn"]]
+    .map(([l, v, s, c]) => `<div class="card kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+  const w = D.weekly; lineChart($("#wk"), [{ name: "Sold", color: "#4f46e5", pts: w.map((r, i) => ({ x: i, y: r.sales })) }, { name: "Produced", color: "#14b8a6", pts: w.map((r, i) => ({ x: i, y: r.prod })), dash: 1 }],
+    { h: 230, xticks: [0, 13, 26, 39, 51].map(i => ({ x: i, label: w[i].week.slice(5) })) });
+  stackBar($("#age"), D.ageing.map((a, i) => ({ label: a.bucket + " days", value: a.value, color: ["#14b8a6", "#6366f1", "#f59e0b", "#e11d48"][i] })));
+  table($("#abc"), [{ h: "Layer", k: "type" }, { h: "Class", k: "cls" }, { h: "Items", n: 1, k: "skus" }, { h: "Stock value", n: 1, f: r => inr(r.stock_value) }, { h: "Yearly use", n: 1, f: r => inr(r.annual) }], D.abc, { maxH: "290px" });
+  $$("#tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; $$("#tabs button").forEach(x => x.classList.toggle("on", x === b)); pane(); });
+  pane();
+})();
+</script></body></html>

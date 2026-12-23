@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demand Forecasting Tool · demo</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<div class="wrap">
+  <div class="page-head">
+    <div class="crumb"><a href="../index.html">Portfolio</a> / Project 6</div>
+    <h1>Demand Forecasting Tool</h1>
+    <p>Weekly demand per category from three years of bill lines, forecast 8 weeks ahead, then turned into reorder suggestions per design (forecast − stock − open POs). Models are compared by rolling backtests and a fancy model is used <b>only if it beats a simple baseline</b>.</p>
+    <div class="synthetic"><b>Synthetic data</b> with built-in festive/wedding seasonality and growth, so the model has something real to find. Company A only · as of <span id="asof"></span>.</div>
+  </div>
+  <div class="controls"><label>Category <select id="cat"></select></label><span id="pick"></span></div>
+  <div class="grid g4" id="kpis"></div>
+  <div class="card" style="margin-top:16px"><h3>Weekly units · history and 8-week forecast (80% interval)</h3><div id="chart"></div></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Backtest error by model (WAPE %, lower is better)</h3><div id="bt"></div>
+      <p class="muted" style="font-size:12.5px;margin:10px 0 0">Two rolling folds of 13 held-out weeks. WAPE = total absolute error ÷ total actual units. Weekly demand is noisy, so a 25–40% WAPE per category is normal; the point is beating the baseline.</p></div>
+    <div class="card"><h3>All categories · chosen model</h3><div id="all"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Reorder suggestions · next 4 weeks</h3><label class="muted" style="font-size:13px"><input type="checkbox" id="only" checked> only lines to order</label></div><div id="re" style="margin-top:10px"></div></div>
+  <footer>Code: <code>projects/06-demand-forecasting/forecast.py</code> (pure standard library: seasonal naive, moving average, additive Holt-Winters with grid search).</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script>
+mountNav("06-forecast");
+let D;
+const NAMES={seasonal_naive:"Seasonal naive",moving_avg:"Moving average (4w)",holt_winters:"Holt-Winters"};
+function show(){
+  const c=D.categories[$("#cat").value]; const H=c.history, F=c.forecast, n=H.length;
+  const ix=i=>i, pts=H.map((h,i)=>({x:i,y:h.y})), fpts=[{x:n-1,y:H[n-1].y},...F.map((f,i)=>({x:n+i,y:f.y}))];
+  const base=[{x:n-1,y:H[n-1].y},...c.baseline_forecast.map((y,i)=>({x:n+i,y}))];
+  const ticks=[]; H.concat(F).forEach((h,i)=>{ if(h.w.slice(5,7)==="01"&&h.w.slice(8)<="07"||h.w.slice(5,7)==="07"&&h.w.slice(8)<="07") ticks.push({x:i,label:h.w.slice(0,7)}); });
+  lineChart($("#chart"),[{name:"Actual units/week",color:"#14181f",pts,w:1.6},{name:"Baseline ("+NAMES[c.baseline]+")",color:"#9aa5b1",pts:base,dash:1},
+    {name:"Forecast ("+NAMES[c.chosen]+")",color:"#0f6b63",pts:fpts,w:2.5,band:F.map((f,i)=>({x:n+i,lo:f.lo,hi:f.hi}))}],{xticks:ticks,vline:n-1,vlabel:"today"});
+  const b=c.backtest_wape, best=Math.min(...Object.values(b));
+  $("#bt").innerHTML=Object.entries(b).map(([k,v])=>`<div style="display:grid;grid-template-columns:170px 1fr 60px;gap:10px;align-items:center;margin:7px 0"><div>${NAMES[k]} ${k===c.chosen?badge("used","ok"):k===c.baseline?badge("baseline","gray"):""}</div><div class="bar"><i style="width:${Math.min(100,v*1.4)}%;background:${v===best?"#0f6b63":"#9aa5b1"}"></i></div><div class="n right">${v}%</div></div>`).join("");
+  const next4=F.slice(0,4).reduce((a,f)=>a+f.y,0), last4=H.slice(-4).reduce((a,h)=>a+h.y,0);
+  $("#kpis").innerHTML=[["Next 4 weeks (units)",num(next4),"vs "+num(last4)+" last 4 weeks",""],["Model used",NAMES[c.chosen],c.chosen===c.baseline?"baseline wins - keep it simple":"beats baseline by "+c.improvement_vs_baseline_pct+"%","ok"],["Backtest WAPE",b[c.chosen]+"%","baseline "+b[c.baseline]+"%",""],["±80% band","±"+num(1.28*c.sigma),"units/week, from backtest residuals",""]]
+    .map(([l,v,s,k])=>`<div class="card kpi ${k}"><div class="l">${l}</div><div class="v" style="font-size:${v.length>10?"20px":"26px"}">${v}</div><div class="s">${s}</div></div>`).join("");
+  reorder();
+}
+function reorder(){ const cat=$("#cat").value, only=$("#only").checked;
+  const rows=D.reorder.filter(r=>r.category===cat&&(!only||r.suggested_order>0));
+  table($("#re"),[{h:"Design",k:"code",cls:"mono"},{h:"Item",k:"name"},{h:"Forecast 4w",k:"forecast_4w",n:1},{h:"Stock",k:"stock",n:1},{h:"Open PO",k:"open_po",n:1},{h:"Weeks cover",n:1,f:r=>r.weeks_cover==null?"–":badge(r.weeks_cover,r.weeks_cover<2?"bad":r.weeks_cover<4?"warn":"ok")},{h:"Suggested order",n:1,f:r=>r.suggested_order?`<b>${r.suggested_order}</b>`:"–"}],rows.length?rows:[],{maxH:"300px"});
+  if(!rows.length) $("#re").innerHTML=`<div class="muted" style="padding:10px">No lines need ordering in ${esc(cat)}: stock plus open POs already cover the forecast.</div>`; }
+(async()=>{ D=await loadJSON("forecast.json"); $("#asof").textContent=D.as_of;
+  $("#cat").innerHTML=Object.keys(D.categories).map(c=>`<option>${c}</option>`).join(""); $("#cat").onchange=show; $("#only").onchange=reorder;
+  table($("#all"),[{h:"Category",k:"cat"},{h:"Chosen",f:r=>badge(NAMES[r.chosen],r.chosen==="holt_winters"?"ok":"gray")},{h:"WAPE",n:1,f:r=>r.w+"%"},{h:"Baseline WAPE",n:1,f:r=>r.b+"%"}],
+    Object.entries(D.categories).map(([k,c])=>({cat:k,chosen:c.chosen,w:c.backtest_wape[c.chosen],b:c.backtest_wape[c.baseline]})));
+  $("#cat").value="Saree"; show(); })();
+</script></body></html>

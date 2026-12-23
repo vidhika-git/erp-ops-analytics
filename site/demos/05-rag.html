@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG Chatbot · demo</title><link rel="stylesheet" href="../assets/style.css">
+<style>.msg{padding:10px 14px;border-radius:12px;max-width:760px;margin:10px 0}.me{background:var(--accent-soft)}.bot{background:#f1f3f6}.cite{cursor:pointer;display:inline-block;margin:6px 6px 0 0}.src{border-left:3px solid var(--accent);padding:6px 10px;margin:6px 0;background:#fafbfc;font-size:13px}.chip{cursor:pointer}</style></head>
+<body>
+<div class="wrap">
+  <div class="page-head">
+    <div class="crumb"><a href="../index.html">Portfolio</a> / Project 5</div>
+    <h1>RAG Chatbot over Company SOPs</h1>
+    <p>Ask a question; the bot retrieves the matching SOP sections (BM25), answers from them, and shows citations. If nothing relevant is found it says so instead of guessing. <b>Everything runs in your browser</b>, the same algorithm as <code>rag.py</code>.</p>
+    <div class="synthetic"><b>Synthetic knowledge base</b>: 12 invented SOP/policy documents. The demo answers by quoting the best-matching sentences; with an API key the same retrieval feeds Claude for a written answer (see <code>rag.py ask --llm</code>, not exercised here).</div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:16px">
+    <div class="card">
+      <div id="chat" style="min-height:300px"></div>
+      <div class="row" style="margin-top:8px"><input type="text" id="q" placeholder="Ask about credit, dispatch, returns, POs, ERP steps…" style="flex:1;min-width:200px"><button class="primary" id="go">Ask</button></div>
+      <div style="margin-top:10px" id="chips"></div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><h3>Retrieval evaluation</h3><div id="eval"></div></div>
+      <div class="card"><h3>Pipeline</h3><ol style="margin:0;padding-left:18px;font-size:13.5px"><li>Chunk each SOP by section (40 chunks)</li><li>Tokenise, stem, BM25 index</li><li>Retrieve top 3, score the best</li><li>Below threshold → refuse, else answer + cite</li><li>Offline eval set guards against regressions</li></ol></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Evaluation detail</h3><div id="eval-tbl"></div></div>
+  <footer>Code: <code>projects/05-rag-chatbot/</code> — make_docs.py · rag.py (ingest / ask / eval)</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script>
+mountNav("05-rag");
+const STOP=new Set("a an and are as at be but by can do does for from has have how i if in into is it its me my of on or our so than that the their then there these they this to was we what when where which who whom why will with you your should would could any also about after before per".split(" "));
+function stem(w){ if(w.endsWith("ies")&&w.length>4) return w.slice(0,-3)+"y";
+  for(const s of ["ing","ed","es","s"]) if(w.endsWith(s)&&w.length-s.length>=3){ w=w.slice(0,-s.length); break; }
+  if(w.endsWith("e")&&w.length>3) w=w.slice(0,-1); return w; }
+const tokens=t=>(t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(x=>!STOP.has(x)&&x.length>1).map(stem);
+let CH,TH,K1,B,idx;
+function build(){ const df={}; idx={docs:CH.map(c=>{const m={}; tokens(`${c.title} ${c.heading} ${c.heading} ${c.text}`).forEach(t=>m[t]=(m[t]||0)+1); return m;})};
+  idx.len=idx.docs.map(d=>Object.values(d).reduce((a,b)=>a+b,0)); idx.avg=idx.len.reduce((a,b)=>a+b,0)/idx.len.length;
+  idx.docs.forEach(d=>Object.keys(d).forEach(t=>df[t]=(df[t]||0)+1)); const n=CH.length; idx.idf={}; Object.entries(df).forEach(([t,f])=>idx.idf[t]=Math.log(1+(n-f+.5)/(f+.5))); }
+function search(q,k=3){ const qt=tokens(q), out=[];
+  idx.docs.forEach((d,i)=>{ let s=0; qt.forEach(t=>{ if(d[t]){ const tf=d[t]; s+=idx.idf[t]*tf*(K1+1)/(tf+K1*(1-B+B*idx.len[i]/idx.avg)); } }); if(s>0) out.push([s,i]); });
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,k).map(([s,i])=>({score:+s.toFixed(2),c:CH[i]})); }
+function bestSentences(q,text,n=2){ const qs=new Set(tokens(q)); const ss=text.split(/(?<=[.!?])\s+/);
+  return ss.map((s,i)=>({s,i,sc:tokens(s).filter(t=>qs.has(t)).length})).sort((a,b)=>b.sc-a.sc||a.i-b.i).slice(0,n).sort((a,b)=>a.i-b.i).map(x=>x.s).join(" "); }
+function ask(q){ q=q.trim(); if(!q) return; const chat=$("#chat");
+  chat.insertAdjacentHTML("beforeend",`<div class="msg me"><b>You</b><br>${esc(q)}</div>`);
+  const hits=search(q,3);
+  if(!hits.length||hits[0].score<TH){
+    chat.insertAdjacentHTML("beforeend",`<div class="msg bot"><b>Assistant</b><br>I could not find this in the company documents, so I won't guess. Please ask the team lead.<div class="muted" style="font-size:12px;margin-top:6px">${badge("no answer","warn")} best retrieval score ${hits[0]?hits[0].score:0} is below the threshold ${TH}</div></div>`);
+  } else {
+    const ans=bestSentences(q,hits[0].c.text);
+    chat.insertAdjacentHTML("beforeend",`<div class="msg bot"><b>Assistant</b><br>${esc(ans)} <sup>[1]</sup>
+      <div>${hits.map((h,i)=>`<span class="badge blue cite" onclick="this.nextElementSibling&&0">[${i+1}] ${esc(h.c.title)} › ${esc(h.c.heading)} · ${h.score}</span>`).join("")}</div>
+      <details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:13px">Show retrieved passages</summary>${hits.map((h,i)=>`<div class="src"><b>[${i+1}] ${esc(h.c.title)} › ${esc(h.c.heading)}</b> <span class="muted">(score ${h.score})</span><br>${esc(h.c.text)}</div>`).join("")}</details></div>`);
+  }
+  chat.lastElementChild.scrollIntoView({block:"nearest"}); $("#q").value=""; }
+(async()=>{
+  const d=await loadJSON("rag_chunks.json"); CH=d.chunks; TH=d.threshold; K1=d.k1; B=d.b; build();
+  const ev=await loadJSON("rag_eval.json");
+  $("#eval").innerHTML=`<div class="grid g2" style="gap:10px"><div class="kpi"><div class="l">Hit @1</div><div class="v">${ev.hit_at_1}%</div></div><div class="kpi"><div class="l">Hit @3</div><div class="v">${ev.hit_at_3}%</div></div>
+    <div class="kpi"><div class="l">Out-of-scope refused</div><div class="v">${ev.oos_refused}</div></div><div class="kpi"><div class="l">Questions</div><div class="v">${ev.n_questions}</div></div></div>
+    <p class="muted" style="font-size:12.5px;margin:10px 0 0">Caveat: the refusal threshold (${ev.threshold}) was tuned on this same small set, so treat these as optimistic. A real rollout needs a held-out question set from actual users.</p>`;
+  table($("#eval-tbl"),[{h:"Question",k:"q"},{h:"Expected source",f:r=>r.expected.join(", ")},{h:"Retrieved top-1",k:"top"},{h:"Score",n:1,k:"score"},{h:"@1",f:r=>badge(r.hit1?"hit":"miss",r.hit1?"ok":"bad")},{h:"@3",f:r=>badge(r.hit3?"hit":"miss",r.hit3?"ok":"bad")}]
+    .concat([]),ev.rows.concat(ev.oos.map(o=>({q:o.q+"  (out of scope)",expected:["— should refuse —"],top:o.refused?"(refused)":"answered",score:o.score,hit1:o.refused,hit3:o.refused}))),{maxH:"340px"});
+  const samples=["How many days credit does a new party get?","Who approves a purchase order of 5 lakh?","The accounts voucher amount is different from the bill, what do I do?","When is a supplier considered late?","What is the employee leave policy?"];
+  $("#chips").innerHTML=samples.map(s=>`<span class="badge gray chip" style="margin:3px 4px 3px 0;padding:4px 10px">${esc(s)}</span>`).join("");
+  $$(".chip").forEach(c=>c.onclick=()=>ask(c.textContent)); $("#go").onclick=()=>ask($("#q").value); $("#q").onkeydown=e=>{if(e.key==="Enter")ask($("#q").value)};
+  ask(samples[0]); ask(samples[2]); ask(samples[4]);
+})();
+</script></body></html>

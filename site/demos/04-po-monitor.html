@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Purchase Order Monitoring Dashboard · demo</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<div class="wrap">
+  <div class="page-head">
+    <div class="crumb"><a href="../index.html">Portfolio</a> / Project 4</div>
+    <h1>Purchase Order Monitoring Dashboard</h1>
+    <p>Where every purchase order stands (verified → approved → part received → closed), which ones are late, which are stuck waiting for approval, and how each supplier performs. Due date = PO date + delivery days.</p>
+    <div class="synthetic"><b>Synthetic data</b> · as of <span id="asof"></span>.</div>
+  </div>
+  <div class="controls"><label>Company <select id="co"></select></label></div>
+  <div class="grid g4" id="kpis"></div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>PO pipeline · last 13 months</h3><div id="funnel"></div></div>
+    <div class="card"><h3>Supplier on-time rate</h3><div id="sup-bars"></div><div class="muted" style="font-size:12px;margin-top:6px">On time = last receipt within 1 day of the due date. Closed POs only.</div></div>
+  </div>
+
+  <div class="tabs" id="tabs"><button class="on" data-t="late">Late POs</button><button data-t="soon">Due in 7 days</button><button data-t="stuck">Stuck before approval</button><button data-t="sup">Supplier scorecard</button></div>
+  <div id="pane"></div>
+  <footer>Code: <code>projects/04-po-monitoring-dashboard/po_monitor.py</code> (stage logic, lateness, scorecard).</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script>
+mountNav("04-po-monitor");
+let D,C,tab="late";
+const stageCls={"Closed":"ok","Part received":"blue","Approved - open":"gray","Awaiting approval":"warn","Awaiting verification":"warn"};
+const PO=[{h:"PO",k:"po_no",cls:"mono"},{h:"Supplier",k:"supplier"},{h:"PO date",k:"po_date"},{h:"Due",k:"due"},{h:"Stage",f:r=>badge(r.stage,stageCls[r.stage])},{h:"Received",f:r=>`<div style="min-width:70px"><div class="bar"><i style="width:${r.recv_pct}%"></i></div><span class="muted" style="font-size:12px">${r.recv_pct}%</span></div>`},{h:"Value",n:1,f:r=>inr(r.value)}];
+function pane(){
+  $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  const el=$("#pane"); el.innerHTML=`<div class="card" id="pc"></div>`; const t=$("#pc");
+  if(tab==="late") table(t,[...PO,{h:"Days late",n:1,f:r=>badge(r.late_days+" d",r.late_days>14?"bad":"warn")}],C.late,{maxH:"380px"});
+  if(tab==="soon") table(t,[...PO,{h:"Due in",n:1,f:r=>r.days_to_due+" d"}],C.due_soon,{maxH:"380px"});
+  if(tab==="stuck") table(t,[...PO,{h:"Waiting",n:1,f:r=>badge(r.waiting_days+" d","warn")}],C.stuck,{maxH:"380px"});
+  if(tab==="sup") table(t,[{h:"Supplier",k:"supplier"},{h:"POs",k:"pos",n:1},{h:"Closed",k:"closed",n:1},{h:"On-time",f:r=>r.on_time_pct==null?"–":badge(r.on_time_pct+"%",r.on_time_pct>=70?"ok":r.on_time_pct>=45?"warn":"bad"),n:1},{h:"Avg delay",n:1,f:r=>r.avg_delay_days==null?"–":r.avg_delay_days+" d"},{h:"Late open POs",k:"late_open",n:1},{h:"Open value",n:1,f:r=>inrK(r.open_value)}],C.suppliers,{maxH:"380px"});
+}
+function render(){
+  C=D.companies[$("#co").value]; const k=C.kpis;
+  $("#kpis").innerHTML=[["Open POs",k.open_pos,inrK(k.open_value)+" still to receive",""],["Late (1-120 days)",k.late,"+ "+k.stale+" stale >120d ("+inrK(k.stale_value)+") to close or cancel","bad"],["Due in 7 days",k.due_7d,"expedite calls this week","warn"],["Stuck before approval",k.stuck_approval,"waiting more than 3 days","warn"]]
+    .map(([l,v,s,c])=>`<div class="card kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+  const cols={"Awaiting verification":"#b45309","Awaiting approval":"#c2410c","Approved - open":"#9aa5b1","Part received":"#3b5bdb","Closed":"#0f6b63"};
+  hBars($("#funnel"),C.funnel.map(f=>({label:f.stage,value:f.count,color:cols[f.stage]})));
+  hBars($("#sup-bars"),C.suppliers.filter(s=>s.on_time_pct!=null).map(s=>({label:s.supplier.replace(" (Mfg)",""),value:s.on_time_pct,color:s.on_time_pct>=70?"#17794a":s.on_time_pct>=45?"#b45309":"#b42318"})),{fmt:v=>v+"%"});
+  pane();
+}
+(async()=>{ D=await loadJSON("po_monitor.json"); $("#asof").textContent=D.as_of;
+  $("#co").innerHTML=Object.entries(D.companies).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join(""); $("#co").onchange=render;
+  $$("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;pane();}); render(); })();
+</script></body></html>

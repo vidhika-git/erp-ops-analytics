@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude MCP ERP Integration · demo</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<div class="wrap">
+  <div class="page-head">
+    <div class="crumb"><a href="../index.html">Portfolio</a> / Project 1</div>
+    <h1>Claude MCP ERP Integration</h1>
+    <p>A read-only MCP server that lets Claude explore and query a multi-company ERP in plain language. Below is a <b>recorded session</b>: a real MCP client driving the real server over stdio.</p>
+    <div class="synthetic"><b>Synthetic data.</b> The databases are generated (3 companies, ~11k bills). Tool calls and results below are real; the one-line answers are templated from those results to show what Claude would say.</div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:16px">
+    <div class="card"><h3>Architecture</h3>
+      <svg viewBox="0 0 520 150" width="100%"><g font-size="12">
+        <rect x="4" y="50" width="100" height="50" rx="8" fill="#e3f3f1" stroke="#0f6b63"/><text x="54" y="80" text-anchor="middle" style="fill:#0f6b63;font-weight:600">Claude</text>
+        <rect x="170" y="50" width="130" height="50" rx="8" fill="#fff" stroke="#9aa5b1"/><text x="235" y="72" text-anchor="middle" style="fill:#14181f;font-weight:600">MCP server</text><text x="235" y="88" text-anchor="middle">4 tools · SELECT only</text>
+        <rect x="380" y="6" width="130" height="36" rx="8" fill="#fff" stroke="#9aa5b1"/><text x="445" y="29" text-anchor="middle">company_a  (default)</text>
+        <rect x="380" y="57" width="130" height="36" rx="8" fill="#fff" stroke="#9aa5b1"/><text x="445" y="80" text-anchor="middle">company_b  (Mumbai)</text>
+        <rect x="380" y="108" width="130" height="36" rx="8" fill="#fff" stroke="#9aa5b1"/><text x="445" y="131" text-anchor="middle">company_c  (roots)</text>
+        <path d="M104 75H170M300 75H340M340 24V126M340 24H380M340 75H380M340 126H380" stroke="#5f6b7a" fill="none"/>
+        <text x="137" y="68" text-anchor="middle">stdio</text></g></svg>
+      <p class="muted" style="margin:6px 0 0;font-size:13px">Production shape: same tools over a read-only SQL Server login (pyodbc). Demo uses SQLite files.</p>
+    </div>
+    <div class="card"><h3>Tools exposed</h3><div id="tools"></div>
+      <h3 style="margin-top:14px">Four layers keep it read-only</h3>
+      <ol style="margin:0;padding-left:18px;font-size:13.5px"><li>File opened in read-only mode</li><li><code>PRAGMA query_only</code></li><li>Engine authorizer denies anything but reads</li><li>Statement filter: one <code>SELECT/WITH</code> per call, row cap 500</li></ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Recorded session</h3><div class="row" id="qbtns"></div></div>
+    <div id="chat" style="margin-top:14px"></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Guard tests (<code>test_guard.py</code>)</h3><pre id="guard" style="max-height:260px;font-size:12px"></pre></div>
+    <div class="card"><h3>Design notes</h3>
+      <ul style="margin:0;padding-left:18px;font-size:14px">
+        <li><b>Per-company routing</b>: the server instructions tell the model to pass the company on every call and to say which company a figure came from, so entities are never mixed.</li>
+        <li><b>Schema discovery</b> (<code>list_tables</code>, <code>describe_table</code> with sample rows) instead of hard-coding hundreds of inconsistently named tables.</li>
+        <li><b>Defence in depth</b>: a text filter alone is not a security control; the <code>WITH … DELETE</code> test is stopped by the engine, not the filter.</li>
+        <li><b>Bounded output</b>: row cap + truncated flag keeps prompts small and tells the model when it only saw part of the data.</li>
+      </ul></div>
+  </div>
+  <footer>Code: <code>projects/01-mcp-erp-server/</code> — server.py · test_guard.py · record_session.py</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script>
+mountNav("01-mcp");
+let S;
+function pretty(c){
+  let body;
+  if(c.tool==="run_query" && !c.error){
+    try{ const r=JSON.parse(c.result); body = `<div class="muted" style="font-size:12px;margin:4px 0">${r.row_count} row(s) · ${esc(r.company)}${r.truncated?" · truncated":""}</div>`;
+      const t=document.createElement("div"); table(t, r.columns.map((h,i)=>({h,f:x=>typeof x[i]==="number"?num(x[i]):esc(x[i]),n:typeof r.rows[0]?.[i]==="number"})), r.rows, {maxH:"230px"}); body+=t.innerHTML; }
+    catch(e){ body=`<pre>${esc(c.result)}</pre>`; }
+  } else if(c.error){ body=`<div class="badge bad">Rejected by server</div><pre style="margin-top:6px">${esc(c.result)}</pre>`; }
+  else { body=`<pre style="max-height:200px">${esc(c.result.slice(0,900))}${c.result.length>900?"\n…":""}</pre>`; }
+  const arg = c.args.sql ? `<pre style="margin:6px 0;color:#9ad6cf;white-space:pre-wrap">${esc(c.args.sql)}</pre><div class="muted" style="font-size:12px">company = ${esc(c.args.company)}</div>` : `<div class="mono muted">${esc(JSON.stringify(c.args))}</div>`;
+  return `<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fcfdfd">
+    <div class="row"><span class="badge blue">tool call</span><b class="mono">${c.tool}</b></div>${arg}${body}</div>`;
+}
+function show(i){
+  const st=S.session[i]; $$("#qbtns button").forEach((b,j)=>b.classList.toggle("primary",j===i));
+  $("#chat").innerHTML = `<div style="background:var(--accent-soft);padding:10px 14px;border-radius:10px;max-width:760px"><b>You</b><br>${esc(st.question)}</div>
+   <div style="margin:10px 0 0 6px">${st.calls.map(pretty).join("")}</div>
+   <div style="background:#f1f3f6;padding:10px 14px;border-radius:10px;max-width:860px;margin-top:8px"><b>Assistant</b><br>${esc(st.answer)}</div>`;
+}
+(async()=>{
+  S = await loadJSON("mcp_session.json");
+  $("#tools").innerHTML = S.tools.map(t=>`<div style="margin:4px 0"><span class="mono"><b>${t.name}</b></span> <span class="muted" style="font-size:13px">— ${esc(t.description)}</span></div>`).join("");
+  $("#qbtns").innerHTML = S.session.map((s,i)=>`<button onclick="show(${i})">Q${i+1}</button>`).join("");
+  show(0);
+  $("#guard").textContent = await (await fetch(ROOT+"data/guard_test.txt")).text();
+})();
+</script></body></html>

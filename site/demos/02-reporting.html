@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ERP Reporting Application · demo</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<div class="wrap">
+  <div class="page-head">
+    <div class="crumb"><a href="../index.html">Portfolio</a> / Project 2</div>
+    <h1>ERP Reporting Application</h1>
+    <p>The recurring reports that were rebuilt by hand every day: previous-day bills, weekly sales register, dues falling due, and collector follow-up lists. A nightly job reads the ERP and writes one JSON; this app renders it with filters and CSV export.</p>
+    <div class="synthetic"><b>Synthetic data</b> · as of <span id="asof"></span>. No real parties, rates or figures.</div>
+  </div>
+  <div class="controls"><label>Company <select id="co"></select></label></div>
+  <div class="grid g4" id="kpis"></div>
+  <div class="tabs" id="tabs"><button data-t="ov" class="on">Overview</button><button data-t="dues">Dues &amp; collections</button><button data-t="reg">Bill register</button></div>
+
+  <section id="t-ov">
+    <div class="grid g2">
+      <div class="card"><h3>Sales per day · last 30 days</h3><div id="daily"></div></div>
+      <div class="card"><h3>Sales per week · last 12 weeks</h3><div id="weekly"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Top parties · last 90 days</h3><div id="top"></div></div>
+      <div class="card"><h3>Weekly register</h3><div id="wk-table"></div></div>
+    </div>
+  </section>
+
+  <section id="t-dues" hidden>
+    <div class="grid g2">
+      <div class="card"><h3>Outstanding by due bucket</h3><div id="buckets"></div></div>
+      <div class="card"><h3>Collector follow-up lists</h3><div id="coll"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Bills due within 5 days or overdue</h3>
+      <div class="row"><select id="f-bucket"></select><select id="f-coll"></select><button id="csv-dues">Export CSV</button></div></div>
+      <div id="dues-table" style="margin-top:10px"></div><div class="muted" id="dues-note" style="font-size:12px;margin-top:6px"></div></div>
+  </section>
+
+  <section id="t-reg" hidden>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Bill register · last 14 days</h3>
+      <div class="row"><input type="search" id="f-q" placeholder="Search bill / party / city"><select id="f-st"><option value="">All</option><option>Open</option><option>Paid</option></select><button id="csv-reg">Export CSV</button></div></div>
+      <div id="reg-table" style="margin-top:10px"></div></div>
+  </section>
+  <footer>Code: <code>projects/02-erp-reporting-app/build_reports.py</code> (nightly job) · this page is a static viewer of its output.</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script>
+mountNav("02-reporting");
+let D, C;
+const bucketCls = b => b.startsWith("Overdue 60")||b.startsWith("Overdue 31") ? "bad" : b.startsWith("Overdue") ? "warn" : b.startsWith("Due") ? "blue" : "gray";
+function render(){
+  C = D.companies[$("#co").value]; const k=C.kpis;
+  $("#kpis").innerHTML = [["Sales this month",inrK(k.month_sales),k.month_bills+" bills",""],["Outstanding",inrK(k.outstanding),"all unpaid bills",""],
+    ["Overdue",inrK(k.overdue),Math.round(100*k.overdue/k.outstanding)+"% of outstanding","bad"],["Due in next 5 days",inrK(k.due_5d),"collect now","warn"]]
+    .map(([l,v,s,c])=>`<div class="card kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+  barChart($("#daily"), C.daily_bills.map(d=>({label:d.d.slice(5),value:d.sales})), {w:560,h:230,fmt:inrK});
+  barChart($("#weekly"), C.weekly_register.map(w=>({label:w.from_d.slice(5),value:w.sales,color:COLORS[1]})), {w:560,h:230,fmt:inrK});
+  hBars($("#top"), C.top_parties.map(p=>({label:p.party+" · "+p.city,value:p.sales})), {fmt:inrK});
+  table($("#wk-table"), [{h:"Week from",k:"from_d"},{h:"Bills",k:"bills",n:1},{h:"Sales",n:1,f:r=>inr(r.sales)}], [...C.weekly_register].reverse(), {maxH:"250px"});
+  hBars($("#buckets"), C.dues_buckets.map(b=>({label:b.bucket,value:b.amount,color:b.bucket.startsWith("Overdue")?"#b45309":b.bucket.startsWith("Due")?"#3b5bdb":"#9aa5b1"})), {fmt:inrK});
+  table($("#coll"), [{h:"Collector",k:"collector"},{h:"Parties",k:"parties",n:1},{h:"Bills",k:"bills",n:1},{h:"Outstanding",n:1,f:r=>inrK(r.outstanding)},{h:"Overdue",n:1,f:r=>inrK(r.overdue)}], C.collectors);
+  const fb=$("#f-bucket"), fc=$("#f-coll");
+  fb.innerHTML = `<option value="">All buckets</option>`+[...new Set(C.dues.map(r=>r.bucket))].map(b=>`<option>${b}</option>`).join("");
+  fc.innerHTML = `<option value="">All collectors</option>`+C.collectors.map(c=>`<option>${c.collector}</option>`).join("");
+  dues(); reg();
+}
+const DUE_COLS = [{h:"Bill",k:"bill_no",cls:"mono"},{h:"Party",f:r=>esc(r.party)+` <span class="muted">· ${esc(r.city)}</span>`,csv:r=>r.party},{h:"Collector",k:"collector"},{h:"Due",k:"due_date"},
+  {h:"Bucket",f:r=>badge(r.bucket,bucketCls(r.bucket)),csv:r=>r.bucket},{h:"Outstanding",n:1,f:r=>inr(r.outstanding),csv:r=>r.outstanding}];
+function dueRows(){ return C.dues.filter(r=>(!$("#f-bucket").value||r.bucket===$("#f-bucket").value)&&(!$("#f-coll").value||r.collector===$("#f-coll").value)); }
+function dues(){ const r=dueRows(); table($("#dues-table"), DUE_COLS, r.slice(0,150), {maxH:"380px"});
+  $("#dues-note").textContent = `${r.length} bills · ${inr(r.reduce((a,x)=>a+x.outstanding,0))} total`+(r.length>150?" · showing first 150, export for all":""); }
+const REG_COLS=[{h:"Bill",k:"bill_no",cls:"mono"},{h:"Date",k:"bill_date"},{h:"Party",f:r=>esc(r.party)+` <span class="muted">· ${esc(r.city)}</span>`,csv:r=>r.party},{h:"Salesman",k:"salesman"},{h:"Amount",n:1,f:r=>inr(r.amount),csv:r=>r.amount},{h:"Status",f:r=>badge(r.status,r.status==="Paid"?"ok":"warn"),csv:r=>r.status}];
+function regRows(){ const q=$("#f-q").value.toLowerCase(), s=$("#f-st").value; return C.recent_bills.filter(r=>(!s||r.status===s)&&(!q||(r.bill_no+r.party+r.city).toLowerCase().includes(q))); }
+function reg(){ table($("#reg-table"), REG_COLS, regRows(), {maxH:"420px"}); }
+(async()=>{
+  D = await loadJSON("reports.json"); $("#asof").textContent=D.as_of;
+  $("#co").innerHTML = Object.entries(D.companies).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("");
+  $("#co").onchange=render; $("#f-bucket").onchange=$("#f-coll").onchange=dues; $("#f-q").oninput=$("#f-st").onchange=reg;
+  $("#csv-dues").onclick=()=>downloadCSV("dues.csv",DUE_COLS,dueRows()); $("#csv-reg").onclick=()=>downloadCSV("bill_register.csv",REG_COLS,regRows());
+  $$("#tabs button").forEach(b=>b.onclick=()=>{ $$("#tabs button").forEach(x=>x.classList.toggle("on",x===b)); ["ov","dues","reg"].forEach(t=>$("#t-"+t).hidden=t!==b.dataset.t); });
+  render();
+})();
+</script></body></html>
