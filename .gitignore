@@ -1,0 +1,5 @@
+data/*.db
+upload-images/
+portfolio-*.md
+__pycache__/
+*.pyc
