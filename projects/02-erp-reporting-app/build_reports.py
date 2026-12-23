@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / ".." / ".." / "data"
 OUT = HERE / ".." / ".." / "site" / "data" / "reports.json"
 TODAY = dt.date(2026, 12, 23)
-COMPANIES = {"company_a": "Company A", "company_b": "Company B (Mumbai)", "company_c": "Company C (Roots)"}
+COMPANIES = {"company_a": "Company A", "company_b": "Company B", "company_c": "Company C"}
 
 
 def q(con, sql, *a):
