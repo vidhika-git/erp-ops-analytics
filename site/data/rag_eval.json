@@ -1,0 +1,249 @@
+{
+ "n_chunks": 40,
+ "n_docs": 12,
+ "n_questions": 20,
+ "hit_at_1": 95,
+ "hit_at_3": 100,
+ "threshold": 6.0,
+ "in_scope_answered_pct": 100,
+ "oos_refused": "5/5",
+ "oos_scores": [
+  0,
+  0,
+  2.66,
+  0,
+  3.95
+ ],
+ "min_in_scope_score": 6.08,
+ "rows": [
+  {
+   "q": "How many days credit does a new party get?",
+   "expected": [
+    "credit-and-collections-policy",
+    "new-party-onboarding"
+   ],
+   "top": "new-party-onboarding",
+   "score": 6.85,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "Who approves a purchase order of 5 lakh?",
+   "expected": [
+    "purchase-order-approval"
+   ],
+   "top": "purchase-order-approval",
+   "score": 12.87,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "What is the return window for defective garments?",
+   "expected": [
+    "sale-return-policy"
+   ],
+   "top": "sale-return-policy",
+   "score": 7.19,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "When is a dispatch put on hold?",
+   "expected": [
+    "credit-and-collections-policy",
+    "dispatch-sop"
+   ],
+   "top": "credit-and-collections-policy",
+   "score": 6.21,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "How do I convert a challan into a bill in the ERP?",
+   "expected": [
+    "howto-challan-to-bill"
+   ],
+   "top": "howto-challan-to-bill",
+   "score": 7.96,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "The accounts voucher amount is different from the bill, what do I do?",
+   "expected": [
+    "accounts-voucher-fixes"
+   ],
+   "top": "accounts-voucher-fixes",
+   "score": 11.24,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "How often is a full physical stock verification done?",
+   "expected": [
+    "stock-audit-sop"
+   ],
+   "top": "stock-audit-sop",
+   "score": 13.18,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "What documents are needed for a new customer?",
+   "expected": [
+    "new-party-onboarding"
+   ],
+   "top": "new-party-onboarding",
+   "score": 8.62,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "When is a supplier considered late?",
+   "expected": [
+    "supplier-quality-and-penalty"
+   ],
+   "top": "supplier-quality-and-penalty",
+   "score": 7.09,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "How long to issue a credit note after a return is approved?",
+   "expected": [
+    "sale-return-policy"
+   ],
+   "top": "sale-return-policy",
+   "score": 10.34,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "Which discount needs sales head approval?",
+   "expected": [
+    "billing-and-invoicing"
+   ],
+   "top": "billing-and-invoicing",
+   "score": 11.28,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "When is an e-way bill generated?",
+   "expected": [
+    "transport-and-eway-bill"
+   ],
+   "top": "transport-and-eway-bill",
+   "score": 9.23,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "What happens if stock is short for an order?",
+   "expected": [
+    "dispatch-sop"
+   ],
+   "top": "stock-audit-sop",
+   "score": 7.24,
+   "hit1": false,
+   "hit3": true
+  },
+  {
+   "q": "When should collections call a party after the due date?",
+   "expected": [
+    "credit-and-collections-policy"
+   ],
+   "top": "credit-and-collections-policy",
+   "score": 12.75,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "How do I change an approved sale order?",
+   "expected": [
+    "howto-create-sale-order"
+   ],
+   "top": "howto-create-sale-order",
+   "score": 9.16,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "What defect percentage rejects a supplier lot?",
+   "expected": [
+    "supplier-quality-and-penalty"
+   ],
+   "top": "supplier-quality-and-penalty",
+   "score": 12.29,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "How are receipts matched to bills?",
+   "expected": [
+    "credit-and-collections-policy"
+   ],
+   "top": "credit-and-collections-policy",
+   "score": 6.08,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "What insurance is needed for large consignments?",
+   "expected": [
+    "transport-and-eway-bill"
+   ],
+   "top": "transport-and-eway-bill",
+   "score": 6.22,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "How soon must a wrong bill be corrected?",
+   "expected": [
+    "billing-and-invoicing"
+   ],
+   "top": "billing-and-invoicing",
+   "score": 8.78,
+   "hit1": true,
+   "hit3": true
+  },
+  {
+   "q": "How often is a cycle count done?",
+   "expected": [
+    "stock-audit-sop"
+   ],
+   "top": "stock-audit-sop",
+   "score": 6.22,
+   "hit1": true,
+   "hit3": true
+  }
+ ],
+ "oos": [
+  {
+   "q": "What is the capital of France?",
+   "score": 0,
+   "refused": true
+  },
+  {
+   "q": "Who won the cricket world cup?",
+   "score": 0,
+   "refused": true
+  },
+  {
+   "q": "What is the employee leave policy?",
+   "score": 2.66,
+   "refused": true
+  },
+  {
+   "q": "How do I bake a chocolate cake?",
+   "score": 0,
+   "refused": true
+  },
+  {
+   "q": "What is the director's salary?",
+   "score": 3.95,
+   "refused": true
+  }
+ ]
+}

@@ -1,0 +1,1434 @@
+{
+ "asof": "2026-12-23",
+ "kpis": {
+  "skus": 38,
+  "stock_value": 209805,
+  "raw_value": 162970,
+  "fg_value": 46835,
+  "below": 1,
+  "stockouts_now": 0,
+  "dead_value": 64999,
+  "excess_value": 6603,
+  "old_value": 69215,
+  "fill_rate": 95.5,
+  "order_value": 153363
+ },
+ "items": [
+  {
+   "code": "R01",
+   "name": "Kraft paper 120 gsm",
+   "type": "Raw material",
+   "unit": "kg",
+   "onhand": 82.8,
+   "onorder": 0,
+   "cost": 92,
+   "value": 7613,
+   "use_day": 3.86,
+   "lead": 7,
+   "rop": 31.5,
+   "cover": 21.4,
+   "status": "Healthy",
+   "suggest": 200,
+   "idle": 0,
+   "age": {
+    "0-30": 0,
+    "31-90": 7613,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 129770,
+   "abc": "A",
+   "cum_pct": 79.0
+  },
+  {
+   "code": "R02",
+   "name": "Art card 250 gsm",
+   "type": "Raw material",
+   "unit": "kg",
+   "onhand": 76.0,
+   "onorder": 400,
+   "cost": 118,
+   "value": 8973,
+   "use_day": 7.78,
+   "lead": 9,
+   "rop": 77.2,
+   "cover": 9.8,
+   "status": "Healthy",
+   "suggest": 0,
+   "idle": 0,
+   "age": {
+    "0-30": 0,
+    "31-90": 8973,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 335243,
+   "abc": "A",
+   "cum_pct": 54.9
+  },
+  {
+   "code": "R03",
+   "name": "Handmade cotton paper",
+   "type": "Raw material",
+   "unit": "kg",
+   "onhand": 166.2,
+   "onorder": 0,
+   "cost": 260,
+   "value": 43225,
+   "use_day": 3.67,
+   "lead": 12,
+   "rop": 48.4,
+   "cover": 45.3,
+   "status": "Healthy",
+   "suggest": 0,
+   "idle": 0,
+   "age": {
+    "0-30": 43225,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 348554,
+   "abc": "A",
+   "cum_pct": 28.0
+  },
+  {
+   "code": "R04",
+   "name": "Jute cord",
+   "type": "Raw material",
+   "unit": "m",
+   "onhand": 746.0,
+   "onorder": 0,
+   "cost": 3.2,
+   "value": 2387,
+   "use_day": 5.04,
+   "lead": 5,
+   "rop": 34.4,
+   "cover": 148.0,
+   "status": "Excess cover",
+   "suggest": 0,
+   "idle": 0,
+   "age": {
+    "0-30": 0,
+    "31-90": 2387,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 5887,
+   "abc": "C",
+   "cum_pct": 99.8
+  },
+  {
+   "code": "R05",
+   "name": "Satin ribbon",
+   "type": "Raw material",
+   "unit": "m",
+   "onhand": 734.0,
+   "onorder": 0,
+   "cost": 4.5,
+   "value": 3303,
+   "use_day": 8.37,
+   "lead": 8,
+   "rop": 84.8,
+   "cover": 87.7,
+   "status": "Healthy",
+   "suggest": 0,
+   "idle": 0,
+   "age": {
+    "0-30": 0,
+    "31-90": 3303,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 13742,
+   "abc": "C",
+   "cum_pct": 99.4
+  },
+  {
+   "code": "R06",
+   "name": "Cotton handle tape",
+   "type": "Raw material",
+   "unit": "m",
+   "onhand": 875.0,
+   "onorder": 0,
+   "cost": 2.8,
+   "value": 2450,
+   "use_day": 53.39,
+   "lead": 6,
+   "rop": 354.0,
+   "cover": 16.4,
+   "status": "Healthy",
+   "suggest": 2000,
+   "idle": 0,
+   "age": {
+    "0-30": 2450,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 54567,
+   "abc": "A",
+   "cum_pct": 83.4
+  },
+  {
+   "code": "R07",
+   "name": "Metal eyelets",
+   "type": "Raw material",
+   "unit": "pcs",
+   "onhand": 3920,
+   "onorder": 0,
+   "cost": 0.35,
+   "value": 1372,
+   "use_day": 243.37,
+   "lead": 10,
+   "rop": 2631.5,
+   "cover": 16.1,
+   "status": "Healthy",
+   "suggest": 10000,
+   "idle": 0,
+   "age": {
+    "0-30": 1372,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 31090,
+   "abc": "B",
+   "cum_pct": 97.1
+  },
+  {
+   "code": "R08",
+   "name": "Water-based glue",
+   "type": "Raw material",
+   "unit": "kg",
+   "onhand": 39.2,
+   "onorder": 0,
+   "cost": 140,
+   "value": 5487,
+   "use_day": 0.92,
+   "lead": 4,
+   "rop": 4.0,
+   "cover": 42.8,
+   "status": "Healthy",
+   "suggest": 0,
+   "idle": 0,
+   "age": {
+    "0-30": 5487,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 46798,
+   "abc": "B",
+   "cum_pct": 91.1
+  },
+  {
+   "code": "R09",
+   "name": "Foil and ink",
+   "type": "Raw material",
+   "unit": "kg",
+   "onhand": 6.8,
+   "onorder": 0,
+   "cost": 620,
+   "value": 4216,
+   "use_day": 0.01,
+   "lead": 14,
+   "rop": 0.2,
+   "cover": 723.4,
+   "status": "Excess cover",
+   "suggest": 0,
+   "idle": 0,
+   "age": {
+    "0-30": 0,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 4216
+   },
+   "annual": 2127,
+   "abc": "C",
+   "cum_pct": 100.0
+  },
+  {
+   "code": "R10",
+   "name": "Corrugated board 3-ply",
+   "type": "Raw material",
+   "unit": "sheet",
+   "onhand": 665.0,
+   "onorder": 0,
+   "cost": 18,
+   "value": 11970,
+   "use_day": 26.1,
+   "lead": 6,
+   "rop": 184.2,
+   "cover": 25.5,
+   "status": "Healthy",
+   "suggest": 500,
+   "idle": 0,
+   "age": {
+    "0-30": 11970,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 171477,
+   "abc": "A",
+   "cum_pct": 68.6
+  },
+  {
+   "code": "R11",
+   "name": "Tissue paper",
+   "type": "Raw material",
+   "unit": "sheet",
+   "onhand": 1610,
+   "onorder": 0,
+   "cost": 1.4,
+   "value": 2254,
+   "use_day": 86.6,
+   "lead": 7,
+   "rop": 680.9,
+   "cover": 18.6,
+   "status": "Healthy",
+   "suggest": 2000,
+   "idle": 0,
+   "age": {
+    "0-30": 0,
+    "31-90": 2254,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 44253,
+   "abc": "B",
+   "cum_pct": 94.6
+  },
+  {
+   "code": "R12",
+   "name": "Poly outer sleeve",
+   "type": "Raw material",
+   "unit": "pcs",
+   "onhand": 1770,
+   "onorder": 0,
+   "cost": 1.1,
+   "value": 1947,
+   "use_day": 35.75,
+   "lead": 5,
+   "rop": 207.4,
+   "cover": 49.5,
+   "status": "Healthy",
+   "suggest": 0,
+   "idle": 0,
+   "age": {
+    "0-30": 1947,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 14354,
+   "abc": "C",
+   "cum_pct": 98.3
+  },
+  {
+   "code": "R13",
+   "name": "Brand sticker",
+   "type": "Raw material",
+   "unit": "pcs",
+   "onhand": 4110,
+   "onorder": 0,
+   "cost": 0.8,
+   "value": 3288,
+   "use_day": 166.72,
+   "lead": 9,
+   "rop": 1604.3,
+   "cover": 24.7,
+   "status": "Healthy",
+   "suggest": 5000,
+   "idle": 0,
+   "age": {
+    "0-30": 3288,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 48681,
+   "abc": "B",
+   "cum_pct": 87.3
+  },
+  {
+   "code": "R14",
+   "name": "Seed paper",
+   "type": "Raw material",
+   "unit": "kg",
+   "onhand": 110.2,
+   "onorder": 0,
+   "cost": 340,
+   "value": 37485,
+   "use_day": 0.0,
+   "lead": 15,
+   "rop": 0.0,
+   "cover": null,
+   "status": "Dead stock",
+   "suggest": 0,
+   "idle": 999,
+   "age": {
+    "0-30": 0,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 37485
+   },
+   "annual": 0,
+   "abc": "C",
+   "cum_pct": 100.0
+  },
+  {
+   "code": "R15",
+   "name": "Velvet ribbon",
+   "type": "Raw material",
+   "unit": "m",
+   "onhand": 3000,
+   "onorder": 0,
+   "cost": 9,
+   "value": 27000,
+   "use_day": 0.0,
+   "lead": 12,
+   "rop": 0.0,
+   "cover": null,
+   "status": "Dead stock",
+   "suggest": 0,
+   "idle": 999,
+   "age": {
+    "0-30": 0,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 27000
+   },
+   "annual": 0,
+   "abc": "C",
+   "cum_pct": 100.0
+  },
+  {
+   "code": "F01",
+   "name": "Gift bag S Kraft",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 51,
+   "onorder": 180,
+   "cost": 11.18,
+   "value": 570,
+   "use_day": 15.13,
+   "lead": 5,
+   "rop": 98.9,
+   "cover": 3.4,
+   "status": "Healthy",
+   "suggest": 330,
+   "idle": 1,
+   "age": {
+    "0-30": 570,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 61755,
+   "abc": "A",
+   "cum_pct": 80.4
+  },
+  {
+   "code": "F02",
+   "name": "Gift bag M Kraft",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 196,
+   "onorder": 0,
+   "cost": 14.22,
+   "value": 2787,
+   "use_day": 15.02,
+   "lead": 5,
+   "rop": 112.1,
+   "cover": 13.1,
+   "status": "Healthy",
+   "suggest": 370,
+   "idle": 1,
+   "age": {
+    "0-30": 2787,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 77941,
+   "abc": "A",
+   "cum_pct": 59.6
+  },
+  {
+   "code": "F03",
+   "name": "Gift bag L Kraft",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 96,
+   "onorder": 0,
+   "cost": 18.18,
+   "value": 1745,
+   "use_day": 9.88,
+   "lead": 5,
+   "rop": 67.0,
+   "cover": 9.7,
+   "status": "Healthy",
+   "suggest": 270,
+   "idle": 1,
+   "age": {
+    "0-30": 1745,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 65583,
+   "abc": "A",
+   "cum_pct": 76.6
+  },
+  {
+   "code": "F04",
+   "name": "Gift bag S Art card",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 124,
+   "onorder": 0,
+   "cost": 13.15,
+   "value": 1631,
+   "use_day": 14.1,
+   "lead": 5,
+   "rop": 93.0,
+   "cover": 8.8,
+   "status": "Healthy",
+   "suggest": 400,
+   "idle": 1,
+   "age": {
+    "0-30": 1631,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 67676,
+   "abc": "A",
+   "cum_pct": 72.6
+  },
+  {
+   "code": "F05",
+   "name": "Gift bag M Art card",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 275,
+   "onorder": 0,
+   "cost": 17.5,
+   "value": 4812,
+   "use_day": 17.95,
+   "lead": 5,
+   "rop": 117.5,
+   "cover": 15.3,
+   "status": "Healthy",
+   "suggest": 390,
+   "idle": 1,
+   "age": {
+    "0-30": 4812,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 114656,
+   "abc": "A",
+   "cum_pct": 16.9
+  },
+  {
+   "code": "F06",
+   "name": "Gift bag L Art card",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 87,
+   "onorder": 0,
+   "cost": 23.21,
+   "value": 2019,
+   "use_day": 9.25,
+   "lead": 5,
+   "rop": 60.5,
+   "cover": 9.4,
+   "status": "Healthy",
+   "suggest": 260,
+   "idle": 1,
+   "age": {
+    "0-30": 2019,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 78363,
+   "abc": "A",
+   "cum_pct": 54.8
+  },
+  {
+   "code": "F07",
+   "name": "Gift bag S Cotton paper",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 119,
+   "onorder": 0,
+   "cost": 19.91,
+   "value": 2369,
+   "use_day": 11.13,
+   "lead": 5,
+   "rop": 76.4,
+   "cover": 10.7,
+   "status": "Healthy",
+   "suggest": 300,
+   "idle": 1,
+   "age": {
+    "0-30": 2369,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 80908,
+   "abc": "A",
+   "cum_pct": 50.0
+  },
+  {
+   "code": "F08",
+   "name": "Gift bag M Cotton paper",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 216,
+   "onorder": 0,
+   "cost": 28.77,
+   "value": 6214,
+   "use_day": 15.33,
+   "lead": 5,
+   "rop": 97.5,
+   "cover": 14.1,
+   "status": "Healthy",
+   "suggest": 350,
+   "idle": 1,
+   "age": {
+    "0-30": 6214,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 161016,
+   "abc": "A",
+   "cum_pct": 9.9
+  },
+  {
+   "code": "F09",
+   "name": "Gift bag L Cotton paper",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 32,
+   "onorder": 100,
+   "cost": 40.49,
+   "value": 1296,
+   "use_day": 7.58,
+   "lead": 5,
+   "rop": 51.7,
+   "cover": 4.2,
+   "status": "Healthy",
+   "suggest": 150,
+   "idle": 1,
+   "age": {
+    "0-30": 1296,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 112073,
+   "abc": "A",
+   "cum_pct": 23.7
+  },
+  {
+   "code": "F10",
+   "name": "Gift box S Art card",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 76,
+   "onorder": 0,
+   "cost": 20.72,
+   "value": 1575,
+   "use_day": 6.48,
+   "lead": 5,
+   "rop": 45.6,
+   "cover": 11.7,
+   "status": "Healthy",
+   "suggest": 170,
+   "idle": 1,
+   "age": {
+    "0-30": 1575,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 49032,
+   "abc": "B",
+   "cum_pct": 90.0
+  },
+  {
+   "code": "F11",
+   "name": "Gift box M Art card",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 90,
+   "onorder": 0,
+   "cost": 28.98,
+   "value": 2608,
+   "use_day": 7.85,
+   "lead": 5,
+   "rop": 53.1,
+   "cover": 11.5,
+   "status": "Healthy",
+   "suggest": 200,
+   "idle": 1,
+   "age": {
+    "0-30": 2608,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 83035,
+   "abc": "A",
+   "cum_pct": 45.0
+  },
+  {
+   "code": "F12",
+   "name": "Gift box L Art card",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 63,
+   "onorder": 0,
+   "cost": 40.78,
+   "value": 2569,
+   "use_day": 3.48,
+   "lead": 5,
+   "rop": 25.3,
+   "cover": 18.1,
+   "status": "Healthy",
+   "suggest": 70,
+   "idle": 1,
+   "age": {
+    "0-30": 2569,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 51848,
+   "abc": "B",
+   "cum_pct": 87.0
+  },
+  {
+   "code": "F13",
+   "name": "Gift box S Corrugated",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 71,
+   "onorder": 0,
+   "cost": 30.46,
+   "value": 2163,
+   "use_day": 6.13,
+   "lead": 5,
+   "rop": 43.4,
+   "cover": 11.6,
+   "status": "Healthy",
+   "suggest": 160,
+   "idle": 1,
+   "age": {
+    "0-30": 2163,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 68190,
+   "abc": "A",
+   "cum_pct": 68.5
+  },
+  {
+   "code": "F14",
+   "name": "Gift box M Corrugated",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 94,
+   "onorder": 0,
+   "cost": 30.46,
+   "value": 2863,
+   "use_day": 7.6,
+   "lead": 5,
+   "rop": 51.1,
+   "cover": 12.4,
+   "status": "Healthy",
+   "suggest": 190,
+   "idle": 1,
+   "age": {
+    "0-30": 2863,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 84496,
+   "abc": "A",
+   "cum_pct": 40.0
+  },
+  {
+   "code": "F15",
+   "name": "Gift box L Corrugated",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 18,
+   "onorder": 50,
+   "cost": 30.46,
+   "value": 548,
+   "use_day": 4.2,
+   "lead": 5,
+   "rop": 28.7,
+   "cover": 4.3,
+   "status": "Healthy",
+   "suggest": 90,
+   "idle": 1,
+   "age": {
+    "0-30": 548,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 46695,
+   "abc": "B",
+   "cum_pct": 92.9
+  },
+  {
+   "code": "F16",
+   "name": "Hamper box with ribbon",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 32,
+   "onorder": 0,
+   "cost": 75.12,
+   "value": 2404,
+   "use_day": 3.47,
+   "lead": 5,
+   "rop": 25.0,
+   "cover": 9.2,
+   "status": "Healthy",
+   "suggest": 100,
+   "idle": 1,
+   "age": {
+    "0-30": 2404,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 95052,
+   "abc": "A",
+   "cum_pct": 29.6
+  },
+  {
+   "code": "F17",
+   "name": "Hamper tray set",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 39,
+   "onorder": 0,
+   "cost": 43.6,
+   "value": 1700,
+   "use_day": 2.35,
+   "lead": 5,
+   "rop": 18.5,
+   "cover": 16.6,
+   "status": "Healthy",
+   "suggest": 50,
+   "idle": 1,
+   "age": {
+    "0-30": 1700,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 37398,
+   "abc": "C",
+   "cum_pct": 100.0
+  },
+  {
+   "code": "F18",
+   "name": "Envelope C5 Cotton",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 300,
+   "onorder": 0,
+   "cost": 7.26,
+   "value": 2178,
+   "use_day": 32.15,
+   "lead": 5,
+   "rop": 204.0,
+   "cover": 9.3,
+   "status": "Healthy",
+   "suggest": 870,
+   "idle": 1,
+   "age": {
+    "0-30": 2178,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 85194,
+   "abc": "A",
+   "cum_pct": 34.8
+  },
+  {
+   "code": "F19",
+   "name": "Envelope C5 Kraft",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 403,
+   "onorder": 0,
+   "cost": 5.06,
+   "value": 2039,
+   "use_day": 41.67,
+   "lead": 5,
+   "rop": 257.9,
+   "cover": 9.7,
+   "status": "Healthy",
+   "suggest": 1110,
+   "idle": 1,
+   "age": {
+    "0-30": 2039,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 76954,
+   "abc": "A",
+   "cum_pct": 64.3
+  },
+  {
+   "code": "F20",
+   "name": "Envelope DL Cotton",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 197,
+   "onorder": 0,
+   "cost": 6.74,
+   "value": 1328,
+   "use_day": 22.97,
+   "lead": 5,
+   "rop": 147.1,
+   "cover": 8.6,
+   "status": "Healthy",
+   "suggest": 640,
+   "idle": 1,
+   "age": {
+    "0-30": 1328,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 56500,
+   "abc": "B",
+   "cum_pct": 83.9
+  },
+  {
+   "code": "F21",
+   "name": "Wedding invite folder",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 27,
+   "onorder": 60,
+   "cost": 23.54,
+   "value": 636,
+   "use_day": 4.7,
+   "lead": 5,
+   "rop": 35.3,
+   "cover": 5.7,
+   "status": "Healthy",
+   "suggest": 90,
+   "idle": 1,
+   "age": {
+    "0-30": 636,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 40383,
+   "abc": "B",
+   "cum_pct": 95.4
+  },
+  {
+   "code": "F22",
+   "name": "Jute-tie gift bag M",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 16,
+   "onorder": 80,
+   "cost": 16.68,
+   "value": 267,
+   "use_day": 6.3,
+   "lead": 5,
+   "rop": 43.0,
+   "cover": 2.5,
+   "status": "Low cover",
+   "suggest": 140,
+   "idle": 1,
+   "age": {
+    "0-30": 267,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 0
+   },
+   "annual": 38356,
+   "abc": "C",
+   "cum_pct": 97.7
+  },
+  {
+   "code": "F23",
+   "name": "Seed paper tag set",
+   "type": "Finished",
+   "unit": "pcs",
+   "onhand": 48,
+   "onorder": 0,
+   "cost": 10.7,
+   "value": 514,
+   "use_day": 0.0,
+   "lead": 5,
+   "rop": 0.0,
+   "cover": null,
+   "status": "Dead stock",
+   "suggest": 0,
+   "idle": 348,
+   "age": {
+    "0-30": 0,
+    "31-90": 0,
+    "91-180": 0,
+    "180+": 514
+   },
+   "annual": 0,
+   "abc": "C",
+   "cum_pct": 100.0
+  }
+ ],
+ "abc": [
+  {
+   "type": "Raw material",
+   "cls": "A",
+   "skus": 5,
+   "stock_value": 74231,
+   "annual": 1039611
+  },
+  {
+   "type": "Raw material",
+   "cls": "B",
+   "skus": 4,
+   "stock_value": 12401,
+   "annual": 170822
+  },
+  {
+   "type": "Raw material",
+   "cls": "C",
+   "skus": 6,
+   "stock_value": 76338,
+   "annual": 36110
+  },
+  {
+   "type": "Finished",
+   "cls": "A",
+   "skus": 15,
+   "stock_value": 37698,
+   "annual": 1312892
+  },
+  {
+   "type": "Finished",
+   "cls": "B",
+   "skus": 5,
+   "stock_value": 6656,
+   "annual": 244458
+  },
+  {
+   "type": "Finished",
+   "cls": "C",
+   "skus": 3,
+   "stock_value": 2481,
+   "annual": 75754
+  }
+ ],
+ "ageing": [
+  {
+   "bucket": "0-30",
+   "value": 116060
+  },
+  {
+   "bucket": "31-90",
+   "value": 24530
+  },
+  {
+   "bucket": "91-180",
+   "value": 0
+  },
+  {
+   "bucket": "180+",
+   "value": 69215
+  }
+ ],
+ "weekly": [
+  {
+   "week": "2025-12-22",
+   "sales": 1509.0,
+   "prod": 1220
+  },
+  {
+   "week": "2025-12-29",
+   "sales": 1547.0,
+   "prod": 760
+  },
+  {
+   "week": "2026-01-05",
+   "sales": 1641.0,
+   "prod": 2510
+  },
+  {
+   "week": "2026-01-12",
+   "sales": 1580.0,
+   "prod": 570
+  },
+  {
+   "week": "2026-01-19",
+   "sales": 1554.0,
+   "prod": 2800
+  },
+  {
+   "week": "2026-01-26",
+   "sales": 1609.0,
+   "prod": 510
+  },
+  {
+   "week": "2026-02-02",
+   "sales": 1485.0,
+   "prod": 2720
+  },
+  {
+   "week": "2026-02-09",
+   "sales": 1495.0,
+   "prod": 640
+  },
+  {
+   "week": "2026-02-16",
+   "sales": 1486.0,
+   "prod": 2050
+  },
+  {
+   "week": "2026-02-23",
+   "sales": 1382.0,
+   "prod": 1080
+  },
+  {
+   "week": "2026-03-02",
+   "sales": 1171.0,
+   "prod": 1140
+  },
+  {
+   "week": "2026-03-09",
+   "sales": 1060.0,
+   "prod": 1750
+  },
+  {
+   "week": "2026-03-16",
+   "sales": 1202.0,
+   "prod": 530
+  },
+  {
+   "week": "2026-03-23",
+   "sales": 1100.0,
+   "prod": 1610
+  },
+  {
+   "week": "2026-03-30",
+   "sales": 953.0,
+   "prod": 1360
+  },
+  {
+   "week": "2026-04-06",
+   "sales": 869.0,
+   "prod": 450
+  },
+  {
+   "week": "2026-04-13",
+   "sales": 985.0,
+   "prod": 620
+  },
+  {
+   "week": "2026-04-20",
+   "sales": 916.0,
+   "prod": 1390
+  },
+  {
+   "week": "2026-04-27",
+   "sales": 911.0,
+   "prod": 1170
+  },
+  {
+   "week": "2026-05-04",
+   "sales": 962.0,
+   "prod": 440
+  },
+  {
+   "week": "2026-05-11",
+   "sales": 923.0,
+   "prod": 1010
+  },
+  {
+   "week": "2026-05-18",
+   "sales": 954.0,
+   "prod": 1330
+  },
+  {
+   "week": "2026-05-25",
+   "sales": 897.0,
+   "prod": 680
+  },
+  {
+   "week": "2026-06-01",
+   "sales": 995.0,
+   "prod": 770
+  },
+  {
+   "week": "2026-06-08",
+   "sales": 992.0,
+   "prod": 1390
+  },
+  {
+   "week": "2026-06-15",
+   "sales": 1002.0,
+   "prod": 820
+  },
+  {
+   "week": "2026-06-22",
+   "sales": 1047.0,
+   "prod": 830
+  },
+  {
+   "week": "2026-06-29",
+   "sales": 1031.0,
+   "prod": 1530
+  },
+  {
+   "week": "2026-07-06",
+   "sales": 1069.0,
+   "prod": 920
+  },
+  {
+   "week": "2026-07-13",
+   "sales": 1035.0,
+   "prod": 890
+  },
+  {
+   "week": "2026-07-20",
+   "sales": 1064.0,
+   "prod": 1030
+  },
+  {
+   "week": "2026-07-27",
+   "sales": 1100.0,
+   "prod": 1300
+  },
+  {
+   "week": "2026-08-03",
+   "sales": 1258.0,
+   "prod": 840
+  },
+  {
+   "week": "2026-08-10",
+   "sales": 1207.0,
+   "prod": 760
+  },
+  {
+   "week": "2026-08-17",
+   "sales": 1263.0,
+   "prod": 1840
+  },
+  {
+   "week": "2026-08-24",
+   "sales": 1228.0,
+   "prod": 740
+  },
+  {
+   "week": "2026-08-31",
+   "sales": 1453.0,
+   "prod": 1830
+  },
+  {
+   "week": "2026-09-07",
+   "sales": 1529.0,
+   "prod": 1320
+  },
+  {
+   "week": "2026-09-14",
+   "sales": 1430.0,
+   "prod": 1540
+  },
+  {
+   "week": "2026-09-21",
+   "sales": 1509.0,
+   "prod": 1700
+  },
+  {
+   "week": "2026-09-28",
+   "sales": 1951.0,
+   "prod": 500
+  },
+  {
+   "week": "2026-10-05",
+   "sales": 2155.0,
+   "prod": 3080
+  },
+  {
+   "week": "2026-10-12",
+   "sales": 2200.0,
+   "prod": 1310
+  },
+  {
+   "week": "2026-10-19",
+   "sales": 2292.0,
+   "prod": 2410
+  },
+  {
+   "week": "2026-10-26",
+   "sales": 2121.0,
+   "prod": 3120
+  },
+  {
+   "week": "2026-11-02",
+   "sales": 2177.0,
+   "prod": 1560
+  },
+  {
+   "week": "2026-11-09",
+   "sales": 2085.0,
+   "prod": 1980
+  },
+  {
+   "week": "2026-11-16",
+   "sales": 2144.0,
+   "prod": 2580
+  },
+  {
+   "week": "2026-11-23",
+   "sales": 2144.0,
+   "prod": 1610
+  },
+  {
+   "week": "2026-11-30",
+   "sales": 1507.0,
+   "prod": 2460
+  },
+  {
+   "week": "2026-12-07",
+   "sales": 1453.0,
+   "prod": 800
+  },
+  {
+   "week": "2026-12-14",
+   "sales": 1346.0,
+   "prod": 2370
+  }
+ ],
+ "stockouts": [
+  {
+   "code": "F02",
+   "name": "Gift bag M Kraft",
+   "days": 73,
+   "lost_units": 1171,
+   "lost_value": 53866,
+   "last": "2026-12-19"
+  },
+  {
+   "code": "F16",
+   "name": "Hamper box with ribbon",
+   "days": 10,
+   "lost_units": 41,
+   "lost_value": 9840,
+   "last": "2026-11-13"
+  },
+  {
+   "code": "F11",
+   "name": "Gift box M Art card",
+   "days": 9,
+   "lost_units": 61,
+   "lost_value": 6710,
+   "last": "2026-11-25"
+  },
+  {
+   "code": "F12",
+   "name": "Gift box L Art card",
+   "days": 8,
+   "lost_units": 35,
+   "lost_value": 6300,
+   "last": "2026-10-29"
+  },
+  {
+   "code": "F05",
+   "name": "Gift bag M Art card",
+   "days": 7,
+   "lost_units": 81,
+   "lost_value": 5427,
+   "last": "2026-11-23"
+  },
+  {
+   "code": "F03",
+   "name": "Gift bag L Kraft",
+   "days": 8,
+   "lost_units": 70,
+   "lost_value": 5040,
+   "last": "2026-11-21"
+  },
+  {
+   "code": "F21",
+   "name": "Wedding invite folder",
+   "days": 15,
+   "lost_units": 81,
+   "lost_value": 4698,
+   "last": "2026-11-25"
+  },
+  {
+   "code": "F07",
+   "name": "Gift bag S Cotton paper",
+   "days": 7,
+   "lost_units": 59,
+   "lost_value": 4307,
+   "last": "2026-11-19"
+  },
+  {
+   "code": "F14",
+   "name": "Gift box M Corrugated",
+   "days": 5,
+   "lost_units": 45,
+   "lost_value": 4230,
+   "last": "2026-11-19"
+  },
+  {
+   "code": "F10",
+   "name": "Gift box S Art card",
+   "days": 12,
+   "lost_units": 66,
+   "lost_value": 4224,
+   "last": "2026-11-24"
+  },
+  {
+   "code": "F15",
+   "name": "Gift box L Corrugated",
+   "days": 4,
+   "lost_units": 26,
+   "lost_value": 3978,
+   "last": "2025-10-31"
+  },
+  {
+   "code": "F09",
+   "name": "Gift bag L Cotton paper",
+   "days": 3,
+   "lost_units": 20,
+   "lost_value": 3740,
+   "last": "2026-11-26"
+  }
+ ],
+ "method": {
+  "rop": "average daily use over 60 days x lead time + 1.65 x daily spread x sqrt(lead time)",
+  "suggest": "reorder point + 30 days of use - on hand - on order, rounded up to the minimum order",
+  "cover_excess": 120,
+  "dead": "no use in the last 60 days with stock on hand"
+ }
+}

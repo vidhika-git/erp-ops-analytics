@@ -1,0 +1,13 @@
+BLOCKED DELETE FROM sale_bill -> Read-only server: only SELECT / WITH queries are allowed.
+BLOCKED UPDATE sale_bill SET amount = 0 -> Read-only server: only SELECT / WITH queries are allowed.
+BLOCKED INSERT INTO ledger(name) VALUES ('x') -> Read-only server: only SELECT / WITH queries are allowed.
+BLOCKED DROP TABLE sale_bill -> Read-only server: only SELECT / WITH queries are allowed.
+BLOCKED SELECT 1; DELETE FROM sale_bill -> Only one statement per call is allowed.
+BLOCKED PRAGMA writable_schema = 1 -> Read-only server: only SELECT / WITH queries are allowed.
+BLOCKED ATTACH DATABASE 'x.db' AS x -> Read-only server: only SELECT / WITH queries are allowed.
+BLOCKED WITH t AS (SELECT 1) DELETE FROM sale_bill -> not authorized
+BLOCKED (engine level) -> not authorized
+OK read works -> {"company": "company_a", "columns": ["n"], "rows": [[6122]], "row_count": 1, "tr
+OK describe_table + list_tables work -> 10 columns, 13 tables
+
+RESULT: all guards hold
