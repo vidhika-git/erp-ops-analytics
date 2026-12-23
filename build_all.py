@@ -21,6 +21,7 @@ STEPS = [
     ("RAG: evaluate", "projects/05-rag-chatbot/rag.py", ["eval"]),
     ("forecast JSON", "projects/06-demand-forecasting/forecast.py", []),
     ("inventory JSON (Vidhika Industries)", "projects/07-vidhika-inventory/inventory.py", []),
+    ("WhatsApp assistant JSON", "projects/08-whatsapp-ops-assistant/assistant.py", []),
 ]
 for label, script, args in STEPS:
     print(f"\n=== {label}")

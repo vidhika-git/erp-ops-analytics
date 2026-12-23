@@ -1,6 +1,6 @@
-# Operations Builds Portfolio
+# Vidhika Jain · Portfolio (demo source)
 
-Seven projects: six built around the operations of an apparel wholesale business (sale orders, dispatch challans, bills, purchase orders, receivables, accounts postings, three company databases). Every project runs end-to-end on a **synthetic dataset**; no real company data is included anywhere.
+This repo holds the source and generated-data demos behind my portfolio site, a walk-around of three rooms: **Data Studio**, **Automation Lab** and **Finance Desk**. Eight demo projects built around the operations of an apparel wholesale business and a handmade-paper manufacturer (sale orders, dispatch challans, bills, purchase orders, receivables, accounts postings, three company databases). Every project runs end-to-end on a **synthetic dataset**; no real company data is included anywhere.
 
 | # | Project | What it shows | Folder |
 |---|---|---|---|
@@ -11,6 +11,9 @@ Seven projects: six built around the operations of an apparel wholesale business
 | 5 | RAG chatbot | LLM application with citations, refusal and evaluation | `projects/05-rag-chatbot` |
 | 6 | Demand forecasting tool | Predictive analytics with honest backtesting | `projects/06-demand-forecasting` |
 | 7 | Inventory control (Vidhika Industries) | Reorder points, FIFO ageing, ABC, dead stock | `projects/07-vidhika-inventory` |
+| 8 | WhatsApp operations assistant | Bill/payment messages, team & supplier nudges, owner Q&A | `projects/08-whatsapp-ops-assistant` |
+
+On the site, 3 + 4 appear as one project (*Sales & Purchase Control*) and 6 + 7 as another (*Demand & Inventory Planning*); the code folders stay separate.
 
 ## Run it
 
@@ -26,7 +29,7 @@ Open <http://127.0.0.1:8765/index.html>.
 shared/make_data.py     synthetic ERP-shaped data (3 companies, 2024-2026, injected faults)
 data/*.db               generated SQLite databases (git-ignore these)
 projects/NN-*/          source for each project (+ its own README)
-site/                   static portfolio + 7 demo pages + screenshots; site/data holds pipeline output
+site/                   static portfolio + 8 demo pages + screenshots; site/data holds pipeline output
 ```
 `site/` is self-contained and holds only synthetic output, so it is safe to publish as-is (Vercel, GitHub Pages, Netlify).
 
