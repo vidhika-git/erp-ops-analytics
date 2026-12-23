@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Operations Assistant · demo</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<div class="wrap">
+  <div class="page-head">
+    <div class="crumb"></div>
+    <h1>WhatsApp Operations Assistant</h1>
+    <p>One WhatsApp number that runs three jobs for a wholesale business: it <b>messages clients</b> about bills and payments, <b>nudges the team and suppliers</b> about late work, and <b>answers the owner's questions</b>. Every figure comes from the database; nothing is guessed.</p>
+    <div class="synthetic"><b>Generated data.</b> Parties, phone numbers (masked and fake), bills and orders are produced by a script · as of <span id="asof"></span>. Nothing here is sent to anyone.</div>
+  </div>
+  <div class="controls"><label>Company <select id="co"></select></label>
+    <div class="tabs" style="margin:0"><button data-t="bills" class="on">1 · Bill &amp; payment messages</button><button data-t="nudge">2 · Team &amp; supplier nudges</button><button data-t="owner">3 · Owner assistant</button></div></div>
+
+  <!-- 1 -->
+  <section id="p-bills" class="panel">
+    <div class="grid g2" style="grid-template-columns:1.25fr 1fr;align-items:start">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h3 style="margin:0">The sheet</h3><button class="primary" id="run">Run today's job</button></div>
+        <p class="muted" style="font-size:13px;margin:6px 0 12px">Each morning a scheduled script lists the previous day's bills and the bills due in 2 and 5 days, and writes one row per bill. <b>A new row is the trigger</b>: the workflow sends the template message to that client.</p>
+        <div id="sheet"></div>
+        <div class="muted" style="font-size:12px;margin-top:8px">Template used: <span class="mono" id="tplname"></span></div>
+      </div>
+      <div>
+        <div class="phone"><div class="head"><span id="bills-to">Client</span><small>WhatsApp business · template</small></div><div class="chat" id="chat1"></div></div>
+        <div class="card" style="margin-top:14px"><h3>Template, with variables</h3><pre id="tpl" style="white-space:pre-wrap"></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="p-nudge" class="panel" hidden>
+    <div class="grid g2" style="grid-template-columns:1.25fr 1fr;align-items:start">
+      <div>
+        <div class="card"><h3>Late sale orders → one message per salesperson</h3><div id="og"></div></div>
+        <div class="card" style="margin-top:16px"><h3>Late purchase orders → one message per supplier</h3><div id="pg"></div></div>
+      </div>
+      <div>
+        <div class="phone" style="position:sticky;top:76px"><div class="head"><span id="nudge-to">Pick a recipient</span><small>WhatsApp business</small></div><div class="chat" id="chat2"><div class="muted" style="font-size:13px;padding:10px">Select a row to preview the message that would go out.</div></div></div>
+        <p class="muted" style="font-size:12.5px;margin:10px 4px 0" id="stale-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="p-owner" class="panel" hidden>
+    <div class="grid g2" style="grid-template-columns:1fr 1fr;align-items:start">
+      <div>
+        <div class="phone"><div class="head"><span>Owner assistant</span><small>rules first, database answers</small></div>
+          <div class="chat" id="chat3"></div>
+          <form id="f" style="display:flex;gap:8px;margin-top:10px"><input type="text" id="q" placeholder="Ask anything, e.g. who owes the most" autocomplete="off" style="flex:1"><button class="primary">Send</button></form></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div>
+        <div class="card"><h3>How a question is answered</h3>
+          <ol style="margin:0;padding-left:18px;font-size:13.5px">
+            <li>Normalise the text (English, Hinglish, spelling slips)</li>
+            <li>Match a <b>rule</b> by keywords, or a <b>party name</b> from the ledger</li>
+            <li>Run the query and fill a fixed answer template</li>
+            <li>No rule fits → say so, and <b>log the question</b></li></ol>
+          <div class="muted" style="font-size:13px;margin-top:10px">In the full production assistant the rules come first and a language model handles what they cannot. This demo contains only the rules layer, so you can check that every number is traceable.</div></div>
+        <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Learning queue</h3><button id="clear">Clear</button></div>
+          <p class="muted" style="font-size:13px;margin:6px 0 10px">Questions the rules could not answer. An admin turns each into a new rule, so the assistant improves from real use.</p><div id="gaps"></div></div>
+      </div>
+    </div>
+  </section>
+  <footer>Code: <code>projects/08-whatsapp-ops-assistant/assistant.py</code> builds the data; this page is the front end. Questions you type stay in your browser (localStorage).</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script>
+mountNav("08-whatsapp");
+let D, C;
+const T = (t, kind = "in") => `<div class="msg ${kind}">${t}<small>${t.includes("typing") ? "" : "08:00"}</small></div>`;
+const rs = n => "\u20b9" + Math.round(n).toLocaleString("en-IN");
+const bold = s => s.replace(/\*(.+?)\*/g, "<b>$1</b>");
+const bubble = (el, text, kind = "in") => { el.insertAdjacentHTML("beforeend", `<div class="msg ${kind}">${bold(esc(text)).replace(/&lt;b&gt;/g, "<b>")}<small>08:00</small></div>`); el.scrollTop = el.scrollHeight; };
+const raw = (el, html, kind = "in") => { el.insertAdjacentHTML("beforeend", `<div class="msg ${kind}">${html}<small>${new Date().toTimeString().slice(0, 5)}</small></div>`); el.scrollTop = el.scrollHeight; };
+
+/* tabs */
+$$(".tabs button").forEach(b => b.onclick = () => { $$(".tabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".panel").forEach(p => p.hidden = p.id !== "p-" + b.dataset.t); if (location.hash !== "#" + b.dataset.t) history.replaceState(null, "", "#" + b.dataset.t); });
+
+/* 1 · sheet + messages */
+function renderBills() {
+  const rows = [...C.new_bills.map(r => ({ kind: "New bill", bill: r.bill_no, party: r.party, phone: r.phone, amt: r.amount, due: r.due_date, msg: r.message })),
+                ...C.reminders.map(r => ({ kind: r.days === 2 ? "Reminder · 2 days" : "Reminder · 5 days", bill: r.bill_no, party: r.party, phone: r.phone, amt: r.amount, due: r.due, msg: r.message }))];
+  window.__rows = rows;
+  $("#tplname").textContent = "bill_generated, reminder_5d, reminder_2d";
+  $("#tpl").textContent = Object.entries(D.templates).filter(([k]) => k.startsWith("bill") || k.startsWith("reminder")).map(([k, v]) => `# ${k}\n${v}`).join("\n\n");
+  table($("#sheet"), [
+    { h: "Trigger", f: r => badge(r.kind, r.kind === "New bill" ? "ok" : "warn") }, { h: "Bill", k: "bill", cls: "mono" }, { h: "Party", k: "party" },
+    { h: "Phone", k: "phone", cls: "mono" }, { h: "Amount", n: 1, f: r => inr(r.amt) }, { h: "Due", k: "due", cls: "mono" }, { h: "", f: (r) => `<button data-i="${rows.indexOf(r)}" style="padding:3px 10px;font-size:12px">Preview</button>` }],
+    rows, { maxH: "430px" });
+  $$("#sheet button[data-i]").forEach(b => b.onclick = () => show1(rows[+b.dataset.i], true));
+  $("#chat1").innerHTML = ""; $("#bills-to").textContent = "Client";
+  if (rows[0]) show1(rows[0]);
+}
+function show1(r, clear) { if (clear !== false) $("#chat1").innerHTML = ""; $("#bills-to").textContent = r.party + " · " + r.phone; bubble($("#chat1"), r.msg); }
+$("#run").onclick = async () => {
+  const rows = window.__rows.slice(0, 6); $("#chat1").innerHTML = ""; $("#run").disabled = true; $("#run").textContent = "Running…";
+  for (const r of rows) { $("#bills-to").textContent = "Sending to " + r.party; $("#chat1").insertAdjacentHTML("beforeend", `<div class="typing">typing…</div>`); await new Promise(s => setTimeout(s, 650)); $(".typing", $("#chat1"))?.remove(); bubble($("#chat1"), r.msg); }
+  $("#bills-to").textContent = rows.length + " messages sent"; $("#run").disabled = false; $("#run").textContent = "Run today's job";
+};
+
+/* 2 · nudges */
+function renderNudges() {
+  const mk = (g, kind) => `<div class="row" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)">
+    <div><b>${esc(g.to)}</b><div class="muted" style="font-size:12.5px">${g.count} ${kind === "o" ? "orders" : "POs"} late · worst ${g.worst} days${g.pending ? " · " + num(g.pending) + " pcs pending" : ""}</div></div>
+    <button data-k="${kind}" data-t="${esc(g.to)}" style="font-size:12.5px;padding:5px 12px">Preview message</button></div>`;
+  $("#og").innerHTML = C.order_groups.map(g => mk(g, "o")).join("") || `<div class="muted">No late orders.</div>`;
+  $("#pg").innerHTML = C.po_groups.map(g => mk(g, "p")).join("") || `<div class="muted">No late purchase orders.</div>`;
+  $$("#p-nudge button[data-k]").forEach(b => b.onclick = () => {
+    const g = (b.dataset.k === "o" ? C.order_groups : C.po_groups).find(x => x.to === b.dataset.t);
+    $("#nudge-to").textContent = g.to; const el = $("#chat2"); el.innerHTML = "";
+    const lines = g.items.map(i => b.dataset.k === "o" ? `\u2022 ${i.order_no} · ${i.party} · ${i.days} days late` : `\u2022 ${i.po_no} · ${num(i.pending)} pcs pending · ${i.days} days late`);
+    const more = g.count - g.items.length;
+    bubble(el, b.dataset.k === "o" ? `Hi ${g.to}, ${g.count} of your orders are past the promised date:\n${lines.join("\n")}${more > 0 ? `\n…and ${more} more` : ""}\nPlease update the status or the new date today.`
+      : `Hello ${g.to}, these purchase orders are overdue:\n${lines.join("\n")}${more > 0 ? `\n…and ${more} more` : ""}\nPlease reply with your delivery date for each.`);
+    bubble(el, "Reply: confirmed / new date", "out");
+  });
+  $("#stale-note").textContent = `${num(C.digest_inputs.stale_orders)} orders older than 180 days are counted but not chased, so the messages stay short and believable.`;
+}
+
+/* 3 · owner assistant */
+const f = C_ => C_.facts;
+function digest() {
+  const x = C.facts, w = C.digest_inputs.worst_order;
+  return `*Good morning · ${C.label} · ${D.as_of}*\nYesterday's sales: *${inrK(x.sales_yesterday.s)}* (${x.sales_yesterday.n} bills)\nOutstanding: *${inrK(x.outstanding)}*, of which overdue *${inrK(x.overdue)}*\nDue in the next 2 days: ${inrK(x.due_2d)}\nOrders past promise date: *${C.digest_inputs.late_orders}*${w ? ` (worst: ${w.order_no}, ${w.party}, ${w.days} days)` : ""}\nPurchase orders late: *${C.digest_inputs.late_pos}*\nReply with a question, for example "who owes the most".`;
+}
+const has = (q, ws) => ws.some(w => q.includes(w));
+const RULES = [
+  { id: "sales_y", test: q => has(q, ["yesterday", "kal "]) && has(q, ["sale", "bikri", "bill"]), run: () => `Yesterday's sales were *${rs(C.facts.sales_yesterday.s)}* across ${C.facts.sales_yesterday.n} bills.` },
+  { id: "sales_t", test: q => has(q, ["today", "aaj"]) && has(q, ["sale", "bikri", "bill"]), run: () => C.facts.sales_today.n ? `Today so far: *${rs(C.facts.sales_today.s)}* from ${C.facts.sales_today.n} bills.` : `No bills are posted yet today. Yesterday was ${rs(C.facts.sales_yesterday.s)}.` },
+  { id: "sales_m", test: q => has(q, ["month", "mtd", "mahine", "mahina"]) && has(q, ["sale", "bikri", "bill"]), run: () => `This month so far: *${rs(C.facts.sales_month.s)}* from ${C.facts.sales_month.n} bills.` },
+  { id: "top_over", test: q => has(q, ["owes", "owe the most", "top overdue", "defaulter", "zyada baaki", "kisse", "sabse jyada", "biggest overdue"]), run: () => "Largest overdue balances:\n" + C.top_overdue.map((p, i) => `${i + 1}. ${p.name}: ${rs(p.overdue)} (oldest ${p.oldest} days)`).join("\n") },
+  { id: "due_soon", test: q => has(q, ["due today", "due in", "next 2 days", "next 5 days", "aane wale", "due soon", "upcoming"]), run: () => `Due today: ${rs(C.facts.due_today)}\nDue within 2 days: *${rs(C.facts.due_2d)}*\nDue within 5 days: *${rs(C.facts.due_5d)}*` },
+  { id: "overdue", test: q => has(q, ["overdue", "late payment", "payment late"]), run: () => `Overdue receivables: *${rs(C.facts.overdue)}* out of ${rs(C.facts.outstanding)} outstanding.` },
+  { id: "outst", test: q => has(q, ["outstanding", "baaki", "receivable", "pending payment", "udhar", "total due", "kitna dena"]), run: () => `Total outstanding: *${rs(C.facts.outstanding)}* across ${num(C.facts.open_bills)} open bills; overdue part ${rs(C.facts.overdue)}.` },
+  { id: "late_o", test: q => has(q, ["late order", "orders late", "delayed order", "dispatch pending", "dispatch late", "order pending", "pending order"]), run: () => `*${C.digest_inputs.late_orders}* orders are past their promise date. Longest delays:\n` + C.late_orders.slice(0, 4).map(o => `\u2022 ${o.order_no} · ${o.party} · ${o.days} days (${o.salesman})`).join("\n") },
+  { id: "late_p", test: q => has(q, ["late po", "purchase order", "supplier", "fabric", "material late", "po late"]), run: () => `*${C.digest_inputs.late_pos}* purchase orders are late. Worst:\n` + C.late_pos.slice(0, 4).map(o => `\u2022 ${o.po_no} · ${o.supplier} · ${num(o.pending)} pcs · ${o.days} days`).join("\n") },
+  { id: "top_c", test: q => has(q, ["top customer", "best customer", "top part", "biggest customer", "best party", "top buyer"]), run: () => "Top parties, last 90 days:\n" + C.top_sellers.map((p, i) => `${i + 1}. ${p.party}: ${rs(p.sales)} (${p.bills} bills)`).join("\n") },
+  { id: "cat", test: q => has(q, ["category", "best selling", "bestseller", "kurti", "saree", "lehenga", "gown", "dupatta", "co-ord"]), run: () => "Sales by category, last 30 days:\n" + C.cat30.map(c => `\u2022 ${c.cat}: ${rs(c.sales)} · ${num(c.pcs)} pcs`).join("\n") },
+  { id: "coll", test: q => has(q, ["collector", "follow up", "follow-up", "recovery"]), run: () => "Open dues per collector:\n" + C.collectors.map(c => `\u2022 ${c.collector}: ${rs(c.outstanding)} (${c.bills} bills)`).join("\n") },
+  { id: "how", test: q => q.startsWith("how ") || has(q, ["kaise", "how do i", "how to", "procedure", "steps to"]), run: () => `That is a how-to question. Those are answered from written SOPs with citations by the sibling project "SOP chatbot (RAG)", so I won't guess here.` },
+];
+function partyMatch(q) {
+  const hit = C.parties.filter(p => q.includes(p.name.toLowerCase()));
+  if (hit.length) return hit[0];
+  const toks = q.split(/[^a-z0-9]+/).filter(t => t.length > 3);
+  const cand = C.parties.map(p => ({ p, s: p.name.toLowerCase().split(" ").filter(t => t.length > 3 && toks.includes(t)).length })).filter(x => x.s >= 1).sort((a, b) => b.s - a.s);
+  return cand.length && (cand.length === 1 || cand[0].s > cand[1].s) ? cand[0].p : null;
+}
+function answer(raw0) {
+  const q = " " + raw0.toLowerCase().trim() + " ";
+  const p = partyMatch(q);
+  if (p && has(q, ["baaki", "due", "owe", "outstanding", "pending", "kitna", "balance", "hisab", "how much"]))
+    return { ok: 1, text: `*${p.name}*: outstanding ${rs(p.outstanding)} across ${p.bills} bills; overdue ${rs(p.overdue)}${p.oldest ? ` (oldest ${p.oldest} days late)` : ""}.` };
+  for (const r of RULES) if (r.test(q)) return { ok: 1, text: r.run() };
+  return { ok: 0, text: `I don't have a rule for that, so I won't guess. I've added it to the learning queue for an admin to review.` };
+}
+const gaps = () => { try { return JSON.parse(localStorage.getItem("wa-gaps") || "[]"); } catch (_) { return []; } };
+function renderGaps() { const g = gaps(); $("#gaps").innerHTML = g.length ? g.map(x => `<div style="padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px">\u201c${esc(x)}\u201d</div>`).join("") : `<div class="muted" style="font-size:13px">Nothing yet. Try asking something outside the rules, like "will it rain tomorrow".</div>`; }
+function ask(text) {
+  if (!text.trim()) return; const el = $("#chat3");
+  raw(el, esc(text), "out"); el.insertAdjacentHTML("beforeend", `<div class="typing" id="ty">typing…</div>`); el.scrollTop = el.scrollHeight;
+  setTimeout(() => { $("#ty")?.remove(); const a = answer(text); raw(el, bold(esc(a.text))); if (!a.ok) { try { const g = gaps(); g.unshift(text.trim()); localStorage.setItem("wa-gaps", JSON.stringify(g.slice(0, 12))); } catch (_) { } renderGaps(); } }, 450);
+}
+function renderOwner() {
+  $("#chat3").innerHTML = ""; raw($("#chat3"), bold(esc(digest())));
+  const p = C.parties[0], ex = ["Yesterday's sales?", "Who owes the most?", "Late orders", "Due in next 2 days", "Late POs", "Top customers", "Category sales", `${p.name} kitna baaki hai?`, "How do I raise a sale order?", "Will it rain tomorrow?"];
+  $("#chips").innerHTML = ex.map(e => `<button>${esc(e)}</button>`).join(""); $$("#chips button").forEach(b => b.onclick = () => ask(b.textContent));
+}
+$("#f").onsubmit = e => { e.preventDefault(); ask($("#q").value); $("#q").value = ""; };
+$("#clear").onclick = () => { try { localStorage.removeItem("wa-gaps"); } catch (_) { } renderGaps(); };
+
+function render() { C = D.companies[$("#co").value]; renderBills(); renderNudges(); renderOwner(); renderGaps(); }
+(async () => {
+  D = await loadJSON("whatsapp.json"); $("#asof").textContent = D.as_of;
+  $("#co").innerHTML = Object.entries(D.companies).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join(""); $("#co").onchange = render; render();
+  const h = location.hash.slice(1); if (["bills", "nudge", "owner"].includes(h)) $(`.tabs button[data-t=${h}]`).click();
+})();
+</script></body></html>
