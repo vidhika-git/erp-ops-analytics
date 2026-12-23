@@ -1,156 +1,241 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vidhika Jain · Operations demos built on business data</title><link rel="stylesheet" href="assets/style.css">
-<style>
-.hero{position:relative;color:#fff;background:#070b18;overflow:hidden;margin-bottom:-1px}
-.hero:before{content:"";position:absolute;inset:-20%;background:radial-gradient(600px 360px at 18% 30%,rgba(20,184,166,.45),transparent 70%),radial-gradient(640px 400px at 82% 20%,rgba(99,102,241,.5),transparent 70%),radial-gradient(520px 320px at 60% 95%,rgba(217,70,239,.32),transparent 70%);animation:drift 16s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate3d(-3%,2%,0) scale(1.06)}}
-.hero .wrap{position:relative;padding:74px 24px 56px}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#9ff0e4;border:1px solid rgba(159,240,228,.3);border-radius:99px;padding:5px 14px;background:rgba(255,255,255,.04)}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 0 0 rgba(45,212,191,.7);animation:pulse 2s infinite}
-@keyframes pulse{to{box-shadow:0 0 0 10px rgba(45,212,191,0)}}
-.hero h1{font-size:clamp(34px,5.4vw,60px);max-width:900px;margin:18px 0 16px;line-height:1.05}
-.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:18px;color:#c3cbe0;max-width:760px;margin:0 0 22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}.chips span{font-size:13px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);padding:5px 13px;border-radius:99px;color:#e6ebf8}
-.cta{display:flex;gap:12px;flex-wrap:wrap}.cta .ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.22)}
-.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-.numbers div{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);border-radius:16px;padding:16px 18px}
-.numbers b{display:block;font-size:30px;letter-spacing:-.02em}.numbers small{color:#aab4cf;font-size:12.5px}
-@media(max-width:760px){.numbers{grid-template-columns:1fr 1fr}}
-section.s{padding:56px 0 8px}.s h2{font-size:30px}.s .lead{color:var(--muted);max-width:760px;font-size:16.5px;margin:0 0 24px}
-.dark{background:#0a0f1f;color:#dbe3f5;padding:54px 0 58px;margin-top:40px}.dark h2{color:#fff}.dark .lead{color:#9aa7c4}
-.stack text{fill:#c9d3ea;font:12px system-ui,sans-serif}.stack .h{fill:#fff;font-weight:600;font-size:13px}.stack .k{fill:#7dd3c8;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
-.flow{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-14}}
-@media(prefers-reduced-motion:reduce){.flow,.hero:before,.eyebrow i{animation:none}}
-.proj{display:grid;grid-template-columns:1.12fr 1fr;gap:30px;align-items:center;padding:24px;margin:22px 0;transition:transform .25s,box-shadow .25s}
-.proj:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(15,22,35,.05),0 20px 50px rgba(79,70,229,.14)}
-.proj:nth-child(even){grid-template-columns:1fr 1.12fr}.proj:nth-child(even) .shot{order:2}
-.frame{border-radius:12px;overflow:hidden;border:1px solid #d5dbe8;background:#fff;box-shadow:0 18px 40px rgba(15,22,35,.16);transform:perspective(1200px) rotateY(-3deg);transition:transform .35s}
-.proj:nth-child(even) .frame{transform:perspective(1200px) rotateY(3deg)}.proj:hover .frame{transform:none}
-.frame .bar2{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#eef1f7;border-bottom:1px solid #dfe4ee}.frame .bar2 i{width:10px;height:10px;border-radius:50%;background:#cbd3e2}
-.frame .bar2 span{margin-left:10px;font:11px var(--mono);color:#6b768a;background:#fff;border-radius:6px;padding:2px 10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.frame img{width:100%;display:block}
-.proj h2{font-size:26px;margin-bottom:8px}.n{color:var(--accent2);font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
-.n.vi{color:#c2410c}
-.floor{margin:14px 0;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#eef2ff,#ecfdf9);border:1px solid #dbe3f7;font-size:14px}
-.floor b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
-.stat{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 12px;font-weight:600;font-size:12.5px;margin:0 6px 6px 0}
-.proj ul{padding-left:18px;margin:8px 0 12px;font-size:14.5px}
-.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.rule{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
-.rule b{display:block;font-size:30px;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.rule span{font-size:13.5px;color:var(--muted)}
-@media(max-width:900px){.rules{grid-template-columns:1fr 1fr}.proj,.proj:nth-child(even){grid-template-columns:1fr}.proj:nth-child(even) .shot{order:0}.frame,.proj:nth-child(even) .frame{transform:none}}
-.vs{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.vs th,.vs td{padding:12px 16px;border-bottom:1px solid #eef1f6}.vs tr:last-child td{border-bottom:0}.vs th{background:#f7f8fc}
-</style></head>
+<title>Vidhika Jain · Data Analyst &amp; AI Workflow Automation · Portfolio</title>
+<meta name="description" content="Portfolio of Vidhika Jain, a data analyst in Jaipur who turns messy business data into trusted numbers and automates the follow-up: dashboards, reconciliation, forecasting, WhatsApp automation and AI agents over ERP data.">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/home.css"></head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow"><i></i> Vidhika Jain · Data Analyst · Jaipur</span>
-    <h1>Demos that put <em>business data</em> to work</h1>
-    <p>From an AI that answers questions straight from the ERP and accounts, to dashboards, reconciliations, forecasts and an inventory controller. Modelled on how a garment wholesaler (FLO) and a handmade paper manufacturer (Vidhika Industries) really run.</p>
-    <div class="chips"><span>Easy Trade ERP · SQL Server</span><span>Tally Prime</span><span>Claude · MCP</span><span>FastAPI · React</span><span>WhatsApp · Iris</span><span>Python · SQL</span></div>
-    <div class="cta"><a class="btn primary" href="#builds">See the builds</a><a class="btn ghost" href="#stack">How the data flows</a></div>
-    <div class="numbers" id="numbers"></div>
-  </div>
-</header>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="#top"><i></i>Vidhika Jain <span>portfolio</span></a>
+  <nav id="nav">
+    <a href="#map">The floor</a>
+    <a href="#data" style="--dot:var(--data)"><i></i>Data</a>
+    <a href="#ai" style="--dot:var(--ai)"><i></i>AI Automation</a>
+    <a href="#fin" style="--dot:var(--fin)"><i></i>Finance</a>
+    <a href="#about">About</a>
+  </nav></div></header>
 
-<section class="dark" id="stack">
-  <div class="wrap">
-    <h2>The real stack behind these builds</h2>
-    <p class="lead">FLO runs on Easy Trade (SQL Server, three company databases) and Tally Prime, with orders and follow-ups in Google Sheets. Everything below only <b style="color:#fff">reads</b>. Nothing in the ERP, Tally or the sheets can be changed from these tools.</p>
-    <svg class="stack" viewBox="0 0 960 330" width="100%" role="img" aria-label="Data flow from Easy Trade, Tally and Google Sheets through read-only connectors to Claude, WhatsApp and dashboards">
-      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
-      <text class="k" x="20" y="22">Sources</text><text class="k" x="350" y="22">Read-only layer</text><text class="k" x="710" y="22">What people use</text>
-      <g fill="#111a33" stroke="#2a3866"><rect x="20" y="36" width="230" height="78" rx="14"/><rect x="20" y="126" width="230" height="78" rx="14"/><rect x="20" y="216" width="230" height="78" rx="14"/>
-        <rect x="350" y="36" width="250" height="78" rx="14"/><rect x="350" y="126" width="250" height="78" rx="14"/><rect x="350" y="216" width="250" height="78" rx="14"/>
-        <rect x="710" y="36" width="230" height="78" rx="14"/><rect x="710" y="126" width="230" height="78" rx="14"/><rect x="710" y="216" width="230" height="78" rx="14"/></g>
-      <g><text class="h" x="36" y="62">Easy Trade ERP</text><text x="36" y="82">SQL Server · 3 company databases</text><text x="36" y="99">sales, stock, purchase, challans</text>
-        <text class="h" x="36" y="152">Tally Prime</text><text x="36" y="172">XML port · ledgers, dues, stock</text><text x="36" y="189">office network only</text>
-        <text class="h" x="36" y="242">Google Sheets</text><text x="36" y="262">orders, POs, enquiries, returns</text><text x="36" y="279">hand-typed, read by heading</text>
-        <text class="h" x="366" y="62">Read-only MCP endpoints</text><text x="366" y="82">one access token per database</text><text x="366" y="99">SELECT only · row cap</text>
-        <text class="h" x="366" y="152">Tally connector</text><text x="366" y="172">read tools allowed</text><text x="366" y="189">create / delete tools blocked</text>
-        <text class="h" x="366" y="242">FastAPI service</text><text x="366" y="262">cached reads · totals checked</text><text x="366" y="279">tunnel to WhatsApp (Iris)</text>
-        <text class="h" x="726" y="62">Claude, in plain Hindi / English</text><text x="726" y="82">"kal ki sale kitni hui?"</text><text x="726" y="99">party dues, design-wise sales</text>
-        <text class="h" x="726" y="152">WhatsApp assistant</text><text x="726" y="172">production, POs, samples, targets</text><text x="726" y="189">reminders · learns from 👍 / 👎</text>
-        <text class="h" x="726" y="242">Dashboards and reports</text><text x="726" y="262">web + phone app, password sign-in</text><text x="726" y="279">dues buckets, reconciliations</text></g>
-      <g fill="none" stroke="url(#g)" stroke-width="2.2"><path class="flow" d="M250 75H350"/><path class="flow" d="M250 165H350"/><path class="flow" d="M250 255H350"/>
-        <path class="flow" d="M600 75H710"/><path class="flow" d="M600 75C650 75 650 165 710 165"/><path class="flow" d="M600 165H710"/><path class="flow" d="M600 255H710"/><path class="flow" d="M600 255C650 255 650 165 710 165"/><path class="flow" d="M600 165C650 165 650 255 710 255"/></g>
-    </svg>
-  </div>
-</section>
-
+<main id="top">
 <div class="wrap">
-  <section class="s" id="rules">
-    <h2>Rules lifted from the real floor</h2>
-    <p class="lead">These are working rules from FLO's own dashboard and routines. Names, figures and parties are left out.</p>
-    <div class="rules">
-      <div class="rule reveal"><b>1 · 3 · 3</b><span>days an order may wait at each step: reply, PO, billing. Past that it is late and someone is named.</span></div>
-      <div class="rule reveal"><b>L1 L2 L3</b><span>PO follow-up escalates at 5-7, 8-10 and 11+ days: caller, sales person, then a decision.</span></div>
-      <div class="rule reveal"><b>90 days</b><span>returns accepted only within 90 days of the bill date; the rest are flagged.</span></div>
-      <div class="rule reveal"><b>2 + 5</b><span>days before the due date that a client's bill is picked up for a payment reminder.</span></div>
+  <section class="hero">
+    <div class="kick"><i></i>Data analyst · AI workflow automation · Jaipur</div>
+    <h1>I turn messy business data into <em>numbers people trust</em>, then automate the follow-up.</h1>
+    <p class="lead">Since 2021 I have built SQL pipelines, Power BI and Tableau dashboards and Python automations that cut manual reporting by 50–75%. Today I connect ERP data to AI agents and WhatsApp so the right person gets the right number without asking for it.</p>
+    <div class="cta">
+      <a class="btn primary" href="#map">Walk around ↓</a>
+      <a class="btn" href="https://www.linkedin.com/in/vidhika-jain/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/vidhika-git" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>14</b><span>projects across three rooms</span></div>
+      <div class="stat"><b>8</b><span>live, clickable demos</span></div>
+      <div class="stat"><b>50–75%</b><span>less manual reporting in past roles</span></div>
+      <div class="stat"><b>0</b><span>real company records in any demo</span></div>
     </div>
   </section>
 
-  <section class="s" id="builds">
-    <h2>Demos on generated data</h2>
-    <p class="lead">Each one opens as a working demo. Open the live page, try the filters, and read what it mirrors on the floor.</p>
-    <div id="list"></div>
+  <section class="floorwrap" id="map">
+    <div class="floor-head">
+      <div><h2>Walk the floor</h2><p>Three rooms, one for each kind of problem I solve. Click a room, or use the keys.</p></div>
+      <div class="keys"><kbd>←</kbd><kbd>→</kbd> move <kbd>Enter</kbd> go in <kbd>↑</kbd> lobby</div>
+    </div>
+    <div class="floor" id="floor" tabindex="0" aria-label="Interactive floor plan. Use left and right arrow keys to walk between rooms and Enter to enter one.">
+      <div class="corridor"></div>
+      <button class="room" id="r-data" data-stop="data">
+        <span class="tagline">Room 1</span><h3>Data Studio</h3><span class="count" id="c-data"></span>
+        <ul><li>Demand &amp; inventory planning</li><li>Ops dashboard</li><li>NYC parking · ML projects</li></ul>
+        <span class="enter">Enter ↓</span>
+        <svg class="deco" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="14" y="52" width="14" height="34"/><rect x="38" y="34" width="14" height="52"/><rect x="62" y="16" width="14" height="70"/><path d="M8 90h84"/></svg>
+      </button>
+      <button class="room" id="r-ai" data-stop="ai">
+        <span class="tagline">Room 2</span><h3>Automation Lab</h3><span class="count" id="c-ai"></span>
+        <ul><li>WhatsApp operations assistant</li><li>Claude + ERP (MCP)</li><li>SOP chatbot · n8n agent</li></ul>
+        <span class="enter">Enter ↓</span>
+        <svg class="deco" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22h72a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H48L30 88V70H14a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z"/><circle cx="34" cy="46" r="3"/><circle cx="50" cy="46" r="3"/><circle cx="66" cy="46" r="3"/></svg>
+      </button>
+      <button class="room" id="r-fin" data-stop="fin">
+        <span class="tagline">Room 3</span><h3>Finance Desk</h3><span class="count" id="c-fin"></span>
+        <ul><li>Sales &amp; purchase control</li><li>Dues &amp; collections reporting</li><li>Community bank dashboard</li></ul>
+        <span class="enter">Enter ↓</span>
+        <svg class="deco" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><ellipse cx="38" cy="70" rx="24" ry="9"/><path d="M14 70v-14c0 5 11 9 24 9s24-4 24-9v14M14 56V42c0 5 11 9 24 9s24-4 24-9v14"/><ellipse cx="38" cy="42" rx="24" ry="9"/><circle cx="74" cy="34" r="16"/><path d="M74 27v14M69 31h8"/></svg>
+      </button>
+      <button class="lobby" id="r-lobby" data-stop="about"><b>Lobby</b><span>About me · skills · contact</span></button>
+      <div class="me" id="me" aria-hidden="true">VJ<div class="bubble" id="bubble">Hi, I'm Vidhika</div></div>
+    </div>
   </section>
 
-  <section class="s">
-    <h2>What is real, and what is generated</h2>
-    <table class="vs"><thead><tr><th>Real (from FLO's setup)</th><th>Generated for the demos</th></tr></thead><tbody>
-      <tr><td>Architecture: read-only Easy Trade endpoints, Tally connector with write tools blocked, WhatsApp bridge, dashboards</td><td>Every party, item, bill, order, rate and amount shown on these pages</td></tr>
-      <tr><td>Working rules: step deadlines, escalation levels, 90-day returns, 2 and 5 day dues</td><td>Faults planted on purpose, so each tool has something to find</td></tr>
-      <tr><td>Method: reconciliation chain, reorder points, backtested forecasts, retrieval tests</td><td>All results (e.g. 95% retrieval hit rate) belong to the generated data, not to FLO</td></tr></tbody></table>
+  <!-- ============ DATA ============ -->
+  <section class="zone" id="data">
+    <div class="zone-head"><div class="t"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <div><h2>Data Studio</h2><p>Forecasting, planning and dashboards: turning history into decisions, and checking that the numbers can be trusted first.</p></div></div><span class="n" id="n-data"></span></div>
+    <div class="cards" id="cards-data"></div>
+    <div class="cards mini" id="mini-data"></div>
   </section>
-  <footer>Built with Python (standard library + MCP SDK), SQL and plain JavaScript. Source for each project sits beside its demo.</footer>
+
+  <!-- ============ AI ============ -->
+  <section class="zone" id="ai">
+    <div class="zone-head"><div class="t"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.5A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div>
+      <div><h2>Automation Lab</h2><p>WhatsApp workflows and AI agents that read business data, say only what the data supports, and tell the right person at the right time.</p></div></div><span class="n" id="n-ai"></span></div>
+    <div class="cards" id="cards-ai"></div>
+  </section>
+
+  <!-- ============ FINANCE ============ -->
+  <section class="zone" id="fin">
+    <div class="zone-head"><div class="t"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6.2 1.4 6.2 4.4 0 1.3-1.3 2.2-3.2 2.2-1.4 0-2.6-.6-3.2-1.7M12 6v1.7M12 16.3V18"/></svg></div>
+      <div><h2>Finance Desk</h2><p>Money moving through a business: orders, bills, purchase orders and receivables, matched across systems so exceptions are the only thing anyone has to read.</p></div></div><span class="n" id="n-fin"></span></div>
+    <div class="cards" id="cards-fin"></div>
+    <div class="slim"><div><b>Related: bill &amp; payment reminders on WhatsApp</b><div class="muted" style="font-size:13.5px">New bills and bills due in 2 or 5 days become messages to clients, automatically.</div></div><a class="btn primary" style="background:var(--fin);border-color:var(--fin)" href="demos/08-whatsapp.html#bills">See the message flow →</a></div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="zone" id="about" style="--zc:var(--ink)">
+    <div class="about">
+      <div>
+        <h2>About me</h2>
+        <p>I'm a data analyst who automates the manual work around data. Since 2021, at Ecom Express, Createbytes and Community Dreams Foundation, I've built SQL pipelines, Power BI and Tableau dashboards and Python automations that cut manual reporting by 50–75%.</p>
+        <p>Now I work with ERP and accounting data at an apparel wholesaler, and I run data and operations for GiftTheBags by Vidhika Industries, our family's handmade paper manufacturing business in Jaipur, where I plan stock and demand from past data. I'm open to Data Analyst and AI Automation roles, remote or India-based.</p>
+        <div class="skills" id="skills"></div>
+      </div>
+      <ul class="tl">
+        <li><b>Now · Data &amp; AI automation</b><span>ERP and accounting data, WhatsApp workflows and AI agents at an apparel wholesaler</span></li>
+        <li><b>Now · Vidhika Industries</b><span>Handmade paper manufacturing, family business, Jaipur: demand and inventory planning</span></li>
+        <li><b>2021 onwards</b><span>Ecom Express · Createbytes · Community Dreams Foundation: SQL pipelines, dashboards, Python automations</span></li>
+        <li><b>M.Sc. Data Analytics &amp; Visualization</b><span>Yeshiva University, New York</span></li>
+        <li><b>PGP Data Science</b><span>IIIT Bangalore</span></li>
+      </ul>
+    </div>
+    <div class="contact">
+      <div><h2>Let's talk</h2><p>Hiring for data analytics or AI automation, or have a messy-data problem? I'd like to hear about it.</p></div>
+      <div class="row"><a class="btn" href="https://www.linkedin.com/in/vidhika-jain/" target="_blank" rel="noopener">LinkedIn</a><a class="btn line" href="https://github.com/vidhika-git" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+  </section>
+  <footer>Every demo on this site runs on <b>generated data</b>; no real company, customer or supplier record appears anywhere. Source code for the demos: <a href="https://github.com/vidhika-git/erp-ops-analytics" target="_blank" rel="noopener">github.com/vidhika-git/erp-ops-analytics</a>.</footer>
 </div>
-<script src="assets/common.js"></script>
+</main>
+
 <script>
-const P=[
- {k:"01-mcp",n:"Project 1",t:"Claude MCP ERP Integration",d:"Ask the ERP in plain language. A read-only server gives Claude four tools and routes each question to the right company database.",
-  floor:"The real setup has two read-only Easy Trade endpoints and a Tally connector with its create and delete tools blocked. This is the same design, shown safely.",
-  b:["Four tools: list companies and tables, describe, run query","Four layers keep it read-only; a test proves a hidden DELETE is refused","The recorded session was driven by a real MCP client"],tags:["MCP","Python","SQL","Agents"],src:"projects/01-mcp-erp-server/"},
- {k:"02-reporting",n:"Project 2",t:"ERP Reporting Application",d:"The daily and weekly reports a team rebuilds by hand, produced overnight from the ERP tables.",
-  floor:"Mirrors the routines run from Tally and Easy Trade: bills due in 2 and 5 days, yesterday's bills, and follow-up lists per collector.",
-  b:["Dues buckets: due in 2 / 5 days, overdue 1-30 / 31-60 / 60+","Filterable bill register with CSV export","Idempotent nightly build"],tags:["Python","SQL","JavaScript","Automation"],src:"projects/02-erp-reporting-app/"},
- {k:"03-reconciliation",n:"Project 3",t:"Sales-Order Reconciliation",d:"Follows every order through dispatch, bill and accounts voucher, and lists only what does not match.",
-  floor:"The ERP already pushes bills to Tally through import views. This checks that the voucher really arrived and agrees.",
-  b:["Eight reason codes with severity, value and suggested action","Rounding noise under Rs 1 is ignored","Reviewed-tick workflow for triage"],tags:["Python","Data quality","Finance ops"],src:"projects/03-sales-order-reconciliation/"},
- {k:"04-po-monitor",n:"Project 4",t:"Purchase Order Monitoring Dashboard",d:"Pipeline, late POs, POs stuck before approval and a supplier on-time scorecard.",
-  floor:"Reads the same verify and approve flags the ERP keeps on every purchase order, the way fabric POs are chased on the floor.",
-  b:["Stage logic mirrors the ERP's flags","Due date = PO date + delivery days","Very old balances reported apart, not chased"],tags:["Python","Dashboard","Operations"],src:"projects/04-po-monitoring-dashboard/"},
- {k:"05-rag",n:"Project 5",t:"RAG Chatbot over Company SOPs",d:"Answers staff questions with citations, and refuses when the documents don't say.",
-  floor:"The live WhatsApp assistant keeps rules in markdown cards and a glossary of about 40 terms, and logs what it could not answer. This isolates the retrieval and its test.",
-  b:["Section-level chunks, BM25 retrieval, runs in the browser","Shows the passages used","Offline test set: hit rate and refusals"],tags:["RAG","Retrieval","LLM apps","Evaluation"],src:"projects/05-rag-chatbot/"},
- {k:"06-forecast",n:"Project 6",t:"Demand Forecasting Tool",d:"Weekly demand per category with ranges, backtested against simple baselines, then turned into reorder suggestions.",
-  floor:"Garment demand is seasonal. Sales by design and party, stock and open POs all come from the ERP in the real setup.",
-  b:["Seasonal naive, moving average, Holt-Winters","A complex model is kept only if it beats the baseline","Suggested order = forecast - stock - open POs"],tags:["Forecasting","Python","Inventory"],src:"projects/06-demand-forecasting/"},
- {k:"07-inventory",n:"Project 7 · Vidhika Industries",vi:1,t:"Inventory Planning for Handmade Paper Manufacturing",d:"Raw materials to finished paper products: reorder points predicted from past usage, FIFO ageing, ABC classes and a purchase list.",
-  floor:"Built for the family handmade paper manufacturing business. Raw material and finished goods are two layers, linked by each product's bill of materials.",
-  b:["Reorder point = use x lead time + safety stock","Flags dead stock, excess cover and old lots","Stock-outs priced as sales lost"],tags:["Inventory","Python","Supply chain","ABC analysis"],src:"projects/07-vidhika-inventory/"},
+const REPO = "https://github.com/vidhika-git/erp-ops-analytics/tree/main/projects/";
+/* sec: data | ai | fin.  kind: "" normal, "wide" spans both columns, "mini" compact row. img: screenshots.  */
+const P = [
+  { sec: "data", kicker: "Forecasting · Planning", title: "Demand & Inventory Planning", img: ["06-forecast", "07-inventory"],
+    text: "Forecasts weekly demand for six garment categories and tests every model against simple baselines before trusting it. The same history-based thinking plans stock for our handmade paper business: reorder points, ageing and slow-stock flags.",
+    wins: ["Holt-Winters beat the baseline on 3 of 6 categories (up to 19.5% lower error); the rest keep the simple model", "38 paper SKUs: reorder points from 60-day usage and supplier lead time, ABC classes, stock-out cost", "Reorder suggestion = forecast − stock − open purchase orders"],
+    stack: ["Python", "SQLite", "Time-series", "Backtesting", "FIFO simulation"],
+    btn: [["Forecast demo", "demos/06-forecast.html"], ["Inventory demo", "demos/07-inventory.html"]], code: [["forecast", "06-demand-forecasting"], ["inventory", "07-vidhika-inventory"]] },
+  { sec: "data", kicker: "Data quality · Dashboard", title: "Operations dashboard: sheet vs ERP", plate: "Sheet ≠ ERP",
+    text: "Reconciles a hand-typed order sheet against the ERP, applies safe fixes automatically with an audit log, and flags risky differences for a person. The clean numbers feed a React dashboard.",
+    wins: ["Every automatic fix is logged: what changed, old value, new value, row", "Risky differences (amount mismatches, duplicates) go to a human with the money shown"],
+    stack: ["Python", "SQLite", "FastAPI", "React", "TypeScript"],
+    btn: [["Live demo", "https://flo-ops-dashboard-demo.vercel.app/"]], ext: [["GitHub", "https://github.com/vidhika-git/flo-ops-dashboard-demo"]] },
+  { sec: "data", kind: "mini", kicker: "Tableau · 5M+ records", title: "NYC Parking Violations", plate: "5M+",
+    text: "Violation records from July 2022 to January 2024. Manhattan leads, street cleaning is the top offence, and tickets peak between 6 AM and 2 PM.", stack: ["Tableau", "Spatial analysis"],
+    ext: [["Dashboard", "https://public.tableau.com/views/NYCParkingAnalysis/Dashboard"], ["GitHub", "https://github.com/vidhika-git/NYC-Parking-Violations-Analysis"]] },
+  { sec: "data", kind: "mini", kicker: "Machine learning", title: "HIV Viral Suppression", plate: "ML",
+    text: "Models on NYC health department data that predict viral suppression and show which factors matter most for targeting interventions.", stack: ["Python", "scikit-learn"], ext: [["GitHub", "https://github.com/vidhika-git/HIV-AIDS-Predective-Analysis"]] },
+  { sec: "data", kind: "mini", kicker: "Deep learning", title: "Online News Sharing", plate: "NN",
+    text: "Compares neural-network architectures that predict whether an online news article will be widely shared.", stack: ["Keras", "Neural networks"], ext: [["GitHub", "https://github.com/vidhika-git/Using-Neural-Nets-to-Predict-Sharing-of-Online-News-Articles"]] },
+  { sec: "data", kind: "mini", kicker: "Computer vision", title: "Fast-AI Image Classifier", plate: "CNN",
+    text: "Transfer learning on a pre-trained ResNet to tell lions, giraffes and elephants apart from a small scraped dataset.", stack: ["FastAI", "PyTorch"], ext: [["GitHub", "https://github.com/vidhika-git/Fast-AI-Classifier"]] },
+  { sec: "data", kind: "mini", kicker: "NLP · Article", title: "Movie Review Sentiment", plate: "NLP",
+    text: "A Multinomial Naive Bayes classifier that labels reviews positive or negative, written up as a Medium article.", stack: ["Python", "Naive Bayes"], ext: [["Read on Medium", "https://medium.com/@vidhika112/unveiling-sentiments-a-journey-through-movie-reviews-ec7c7df12961"]] },
+
+  { sec: "ai", kind: "wide", kicker: "WhatsApp · Automation · 3 use cases", title: "WhatsApp Operations Assistant", img: ["08-whatsapp"],
+    text: "One WhatsApp number, three jobs. It messages clients when bills are generated and payments fall due, nudges the team and suppliers about late work, and gives the owner a morning digest and answers questions about sales, dues and delays in English or Hinglish.",
+    cases: [["1", "Bill & payment messages", "Daily job lists new and due bills; a new row triggers a WhatsApp template to the client.", "demos/08-whatsapp.html#bills"],
+            ["2", "Team & supplier nudges", "Late orders per salesperson and late POs per supplier, one short message each.", "demos/08-whatsapp.html#nudge"],
+            ["3", "Owner assistant", "Morning digest plus questions answered from the database. Unknown questions are logged for a new rule.", "demos/08-whatsapp.html#owner"]],
+    wins: ["Rules first: every number is computed from the database, never guessed", "A question no rule covers is refused and queued for an admin, so the assistant learns from real use"],
+    stack: ["Python", "SQL", "WhatsApp Business templates", "Google Sheets trigger", "Rules + LLM fallback"],
+    btn: [["Try the demo", "demos/08-whatsapp.html"]], code: [["code", "08-whatsapp-ops-assistant"]] },
+  { sec: "ai", kicker: "MCP · Agents · Safety", title: "Claude + ERP via MCP", img: ["01-mcp"],
+    text: "A read-only MCP server that lets Claude answer questions over a live ERP database, with guardrails so an agent can look but never change anything.",
+    wins: ["Write attempts are blocked at the query layer and again by the database engine", "Three company databases behind one server; every answer says which company it came from"],
+    stack: ["Python", "MCP", "SQLite", "Claude"], btn: [["Demo", "demos/01-mcp.html"]], code: [["code", "01-mcp-erp-server"]] },
+  { sec: "ai", kicker: "RAG · Evaluation", title: "SOP Chatbot (RAG)", img: ["05-rag"],
+    text: "Answers staff questions from written SOPs with the source section cited, and refuses when the documents don't cover the question.",
+    wins: ["Right section first for 95% of 20 test questions, in the top three for 100%", "5 of 5 out-of-scope questions refused instead of invented"],
+    stack: ["Python", "BM25 retrieval", "Evaluation"], btn: [["Demo", "demos/05-rag.html"]], code: [["code", "05-rag-chatbot"]] },
+  { sec: "ai", kicker: "n8n · LLM · WhatsApp", title: "Next-Action AI Execution Manager", plate: "n8n",
+    text: "An AI planning agent that turns goals, task history and saved Notion resources into a prioritised daily list on WhatsApp. An LLM drafts the plan and the user approves it. Piloting daily with 3 users.",
+    wins: ["Prompts refined from wrong or missed suggestions"], stack: ["n8n", "LLM", "WhatsApp Business", "Notion API"], ext: [["Open the app", "https://nextaction-app.lovable.app/"]] },
+
+  { sec: "fin", kicker: "Reconciliation · Monitoring", title: "Sales & Purchase Control", img: ["03-reconciliation", "04-po-monitor"],
+    text: "Traces every sale order through dispatch, bill and accounting voucher and lists only the exceptions, each with a reason code, value at stake and suggested action. Its purchase-side twin follows each PO through verification, approval and receipt and scores suppliers on lateness.",
+    wins: ["Out of 6,233 orders, 169 exceptions reach a human; rounding differences of ₹1 or less are tolerated, not flagged", "Suppliers get an on-time rate; stuck approvals and very old balances are reported separately instead of chased"],
+    stack: ["Python", "SQL", "Reconciliation rules", "Dashboards"], btn: [["Reconciliation demo", "demos/03-reconciliation.html"], ["PO monitor demo", "demos/04-po-monitor.html"]], code: [["reconciliation", "03-sales-order-reconciliation"], ["PO monitor", "04-po-monitoring-dashboard"]] },
+  { sec: "fin", kicker: "Reporting · Receivables", title: "ERP Reporting Application", img: ["02-reporting"],
+    text: "A nightly job turns ERP tables into one file that a small web app reads: daily bills, weekly register, dues ageing and a follow-up list per collector.",
+    wins: ["Bills due in 2 and 5 days, plus overdue buckets, in one view", "Per-collector lists with CSV export; re-runs never double-count"],
+    stack: ["Python", "SQL", "JavaScript"], btn: [["Demo", "demos/02-reporting.html"]], code: [["code", "02-erp-reporting-app"]] },
+  { sec: "fin", kind: "mini", kicker: "Power BI · Financial data", title: "Community Bank Dashboard", plate: "45,211",
+    text: "An interactive dashboard over 45,211 customer records: demographics, product holdings and behaviour, with segmentation by age, income and engagement.", stack: ["Power BI", "DAX", "Segmentation"], ext: [["GitHub", "https://github.com/vidhika-git/Community-bank-Dashboard"]] },
 ];
-$("#list").innerHTML=P.map(p=>`<article class="card proj reveal"><div class="shot"><a href="demos/${p.k}.html"><div class="frame"><div class="bar2"><i></i><i></i><i></i><span>demos/${p.k}.html</span></div><img src="screenshots/${p.k}.png" alt="${esc(p.t)} screenshot" loading="lazy"></div></a></div>
-  <div><div class="n ${p.vi?"vi":""}">${p.n}</div><h2>${p.t}</h2><p class="muted" style="margin:0 0 6px">${p.d}</p><div id="s-${p.k}"></div>
-  <div class="floor"><b>${p.vi?"On the Vidhika Industries floor":"On the FLO floor"}</b>${p.floor}</div>
-  <ul>${p.b.map(x=>`<li>${x}</li>`).join("")}</ul><div style="margin-bottom:12px">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
-  <a class="btn primary" href="demos/${p.k}.html">Open live demo</a> <span class="muted" style="font-size:13px;margin-left:8px"><code>${p.src}</code></span></div></article>`).join("");
-const st=(k,t)=>{ const el=$("#s-"+k); if(el) el.insertAdjacentHTML("beforeend",`<span class="stat">${t}</span>`); };
-(async()=>{ try{
-  const [mc,rp,rc,po,rg,fc,iv]=await Promise.all(["mcp_session.json","reports.json","reconciliation.json","po_monitor.json","rag_eval.json","forecast.json","inventory.json"].map(loadJSON));
-  const a="company_a"; st("01-mcp",mc.tools.length+" tools · 3 companies · writes refused");
-  st("02-reporting",inrK(rp.companies[a].kpis.outstanding)+" receivables tracked"); st("02-reporting",rp.companies[a].dues_buckets.length+" due buckets");
-  const R=rc.companies[a]; st("03-reconciliation",num(R.totals.orders)+" orders scanned → "+R.exception_count+" exceptions"); st("03-reconciliation",inrK(R.summary.reduce((x,s)=>x+s.value,0))+" flagged");
-  const K=po.companies[a].kpis; st("04-po-monitor",K.open_pos+" open POs · "+K.late+" late"); st("04-po-monitor",K.on_time_pct+"% supplier on-time");
-  st("05-rag","hit@1 "+rg.hit_at_1+"% · hit@3 "+rg.hit_at_3+"%"); st("05-rag","out-of-scope refused "+rg.oos_refused);
-  const cats=Object.values(fc.categories), hw=cats.filter(c=>c.chosen==="holt_winters").length; st("06-forecast",hw+" of "+cats.length+" categories beat the baseline");
-  st("07-inventory",iv.kpis.skus+" SKUs · "+inrK(iv.kpis.stock_value)+" stock"); st("07-inventory",inrK(iv.kpis.dead_value)+" dead stock found"); st("07-inventory","fill rate "+iv.kpis.fill_rate+"%");
-  const bills=Object.values(rc.companies).reduce((s,c)=>s+c.totals.bills,0);
-  $("#numbers").innerHTML=[["7","working demos on generated data"],["3","company databases routed"],["0","write operations to any ERP"]].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join("");
-  reveal();
-}catch(e){console.error(e)} })();
-</script></body></html>
+const SKILLS = ["SQL", "Python", "Power BI (DAX)", "Tableau", "Excel (VBA)", "n8n", "AI Workflow Automation", "LLM Prompting", "APIs & Webhooks", "ETL Pipelines", "Data Cleaning & Transformation", "Data Visualization", "Time-Series Forecasting", "AWS (Redshift, S3, Athena)"];
+const ZN = { data: "Data Studio", ai: "Automation Lab", fin: "Finance Desk" };
+const link = h => /^https?:/.test(h) ? ` target="_blank" rel="noopener"` : "";
+function card(p) {
+  const media = p.img ? `<div class="media">${p.img.map(i => `<img src="screenshots/${i}.png" alt="${p.title} screenshot" loading="lazy">`).join("")}</div>`
+    : `<div class="media"><div class="plate"><span>${p.plate}</span><small>${ZN[p.sec]}</small></div></div>`;
+  const btn = (p.btn || []).map(([t, h], i) => `<a class="btn ${i === 0 ? "primary" : ""}" href="${h}"${link(h)}>${t}</a>`).join("");
+  const ext = (p.ext || []).map(([t, h], i) => `<a class="btn ${!p.btn && i === 0 ? "primary" : ""}" href="${h}"${link(h)}>${t}${/^https?:/.test(h) ? " ↗" : ""}</a>`).join("");
+  const code = p.code ? `<span class="code">Code: ${p.code.map(([t, d]) => `<a href="${REPO}${d}" target="_blank" rel="noopener">${t}</a>`).join(" · ")}</span>` : "";
+  const cases = p.cases ? `<div class="cases">${p.cases.map(([n, t, d, h]) => `<a class="case" href="${h}"><em>USE CASE ${n}</em><b>${t}</b><span>${d}</span></a>`).join("")}</div>` : "";
+  return `<article class="proj reveal ${p.kind === "wide" ? "span2" : ""} ${p.kind === "mini" ? "mini" : ""}">${media}<div class="body">
+    <div class="kicker">${p.kicker}</div><h3>${p.title}</h3><p>${p.text}</p>${cases}
+    ${p.wins ? `<ul class="wins">${p.wins.map(w => `<li>${w}</li>`).join("")}</ul>` : ""}
+    <div class="stack">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>
+    <div class="acts">${btn}${ext}${code}</div></div></article>`;
+}
+for (const s of ["data", "ai", "fin"]) {
+  const items = P.filter(p => p.sec === s), main = items.filter(p => p.kind !== "mini"), mini = items.filter(p => p.kind === "mini");
+  document.getElementById("cards-" + s).innerHTML = main.map(card).join("");
+  const m = document.getElementById("mini-" + s); if (m) m.innerHTML = mini.map(card).join(""); else if (mini.length) document.getElementById("cards-" + s).insertAdjacentHTML("beforeend", mini.map(card).join(""));
+  document.getElementById("n-" + s).textContent = items.length + " projects";
+  document.getElementById("c-" + s).textContent = items.length + " projects";
+}
+document.getElementById("skills").innerHTML = SKILLS.map(s => `<span>${s}</span>`).join("");
+
+/* ---------- walking ---------- */
+const floor = document.getElementById("floor"), me = document.getElementById("me"), bubble = document.getElementById("bubble");
+const STOPS = ["about", "data", "ai", "fin"], EL = { about: "r-lobby", data: "r-data", ai: "r-ai", fin: "r-fin" };
+const SAY = { about: "Hi, I'm Vidhika", data: "Numbers you can trust", ai: "Let's automate it", fin: "Match every rupee" };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = () => innerWidth <= 820;
+let at = "about", busy = false;
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+function spot(stop) {
+  const f = floor.getBoundingClientRect(), r = document.getElementById(EL[stop]).getBoundingClientRect();
+  return { x: r.left - f.left + r.width / 2 - 19, y: stop === "about" ? f.height * 0.73 - 19 : r.bottom - f.top + 14, cy: f.height * 0.73 - 19 };
+}
+function place(stop) { if (narrow()) return; const s = spot(stop); me.style.left = s.x + "px"; me.style.top = s.y + "px"; }
+async function walkTo(stop) {
+  if (narrow() || stop === at && !busy) { markHere(stop); at = stop; return; }
+  busy = true; me.classList.add("walk"); bubble.style.display = "none";
+  const from = spot(at), to = spot(stop);
+  me.style.top = from.cy + "px"; await sleep(320);
+  me.style.left = to.x + "px"; await sleep(620);
+  me.style.top = to.y + "px"; await sleep(420);
+  me.classList.remove("walk"); at = stop; busy = false; markHere(stop);
+  bubble.textContent = SAY[stop]; bubble.style.display = "";
+}
+function markHere(stop) { STOPS.forEach(s => document.getElementById(EL[s]).classList.toggle("here", s === stop)); $nav(stop); }
+function $nav(stop) { if (scrollY < 500) stop = ""; document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + stop)); }
+async function go(stop, scroll) { await walkTo(stop); if (scroll) document.getElementById(stop).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+document.querySelectorAll("[data-stop]").forEach(b => b.addEventListener("click", () => { floorLock = true; go(b.dataset.stop, true).then(() => setTimeout(() => floorLock = false, 900)); }));
+let floorLock = false;
+floor.addEventListener("keydown", e => {
+  const i = STOPS.indexOf(at);
+  if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") { e.preventDefault(); walkTo(STOPS[Math.min(STOPS.length - 1, i + 1)]); }
+  else if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") { e.preventDefault(); walkTo(STOPS[Math.max(0, i - 1)]); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); walkTo("about"); }
+  else if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); go(at, true); }
+});
+/* keep the avatar in step with scrolling */
+const sections = STOPS.map(s => document.getElementById(s));
+sections.forEach(s => new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !floorLock && !busy) walkTo(e.target.id); }), { rootMargin: "-40% 0px -50% 0px" }).observe(s));
+addEventListener("resize", () => place(at));
+addEventListener("load", () => { place("about"); markHere("about"); });
+place("about");
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body></html>
