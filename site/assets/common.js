@@ -1,9 +1,15 @@
 /* Shared helpers: nav, formatting, tiny SVG charts, tables, CSV export. No dependencies. */
-const PROJECTS = [
-  ["01-mcp", "MCP ERP"], ["02-reporting", "Reporting"], ["03-reconciliation", "Reconciliation"],
-  ["04-po-monitor", "PO Monitor"], ["05-rag", "RAG Chatbot"], ["06-forecast", "Forecasting"], ["07-inventory", "Inventory"],
-];
-const COLORS = ["#0f766e", "#4f46e5", "#c2410c", "#7c3aed", "#b08900", "#be185d"];
+/* Each demo page belongs to a room (data / ai / fin) and, where two demos form one project, to a group. */
+const PAGES = {
+  "01-mcp": { name: "Claude + ERP (MCP)", room: "ai" }, "08-whatsapp": { name: "WhatsApp assistant", room: "ai" }, "05-rag": { name: "SOP chatbot (RAG)", room: "ai" },
+  "02-reporting": { name: "ERP reporting", room: "fin" },
+  "03-reconciliation": { name: "Reconciliation", room: "fin", group: "sp" }, "04-po-monitor": { name: "PO monitor", room: "fin", group: "sp" },
+  "06-forecast": { name: "Demand forecast", room: "data", group: "di" }, "07-inventory": { name: "Inventory", room: "data", group: "di" },
+};
+const GROUPS = { sp: { title: "Sales & Purchase Control", pages: ["03-reconciliation", "04-po-monitor"] }, di: { title: "Demand & Inventory Planning", pages: ["06-forecast", "07-inventory"] } };
+const ROOMS = { data: ["Data Studio", "#0f8b8d"], ai: ["Automation Lab", "#5b4bdb"], fin: ["Finance Desk", "#d9822b"] };
+const NAV = ["08-whatsapp", "01-mcp", "05-rag", "02-reporting", "03-reconciliation", "06-forecast"];   // one pill per project
+const COLORS = ["#0f8b8d", "#5b4bdb", "#d9822b", "#b4457a", "#8a7a1f", "#2f6fb0"];
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
@@ -21,12 +27,13 @@ const FLO_NOTES = {
   "04-po-monitor": ["Easy Trade keeps purchase orders with verify and approve flags; the stage logic reads the same flags", "Fabric POs are tracked per PO: metres ordered, received and pending", "The ops assistant answers overdue-fabric-PO questions from the same numbers", "Late means past due date; very old balances are reported separately instead of chased"],
   "05-rag": ["The real assistant keeps its rules in markdown cards, one card per heading, plus a glossary of about 40 business terms", "Questions arrive in Hinglish and English, with spelling mistakes", "If the cards don't answer, the bot says so and the gap is listed for an admin to write a new card", "This demo isolates the retrieval and the refuse-when-unsure test"],
   "06-forecast": ["Garment demand is seasonal by category, which is why seasonal baselines are tested first", "In the real setup, sales by design and party come from Easy Trade; stock and open POs from the same database", "Reorder suggestion = forecast - stock - open POs", "A complex model is kept only if it beats the simple baseline in backtests"],
-  "07-inventory": ["Built for Vidhika Industries, the family handmade paper manufacturing business, not for FLO", "Raw materials and finished paper products are tracked as two stock layers", "Reorder points come from past usage and supplier lead time, the same history-based logic as the FLO forecast", "Slow stock is flagged by age so cash is not locked in old goods"]
+  "07-inventory": ["Built for Vidhika Industries, the family handmade paper manufacturing business, not for FLO", "Raw materials and finished paper products are tracked as two stock layers", "Reorder points come from past usage and supplier lead time, the same history-based logic as the FLO forecast", "Slow stock is flagged by age so cash is not locked in old goods"],
+  "08-whatsapp": ["Bill and payment messages run from a daily scheduled script: bills generated in the ERP, client details from the accounts package, one row per bill in a spreadsheet", "A new row triggers a workflow in a WhatsApp business platform that sends an approved <b>template</b> message to the client", "Late-order and late-PO nudges go to the team and to suppliers; the owner gets a morning digest and can ask questions in chat", "The owner assistant is rules-first: every number is computed from the database; a question no rule covers is refused and logged"]
 };
 function mountNote(active) {
   const n = FLO_NOTES[active], h = $(".page-head"); if (!n || !h) return;
-  const title = active === "07-inventory" ? "From the Vidhika Industries floor" : "From the FLO floor";
-  const foot = active === "07-inventory" ? "The data below is generated; no real stock, customer or price appears." : "Real workflow facts from FLO's setup. The data below is generated, so no real party, rate or figure appears.";
+  const title = active === "07-inventory" ? "From the Vidhika Industries floor" : active === "08-whatsapp" ? "How it runs in real life" : "From the FLO floor";
+  const foot = active === "07-inventory" ? "The data below is generated; no real stock, customer or price appears." : active === "08-whatsapp" ? "Described from the real setup. Everything on this page is generated, so no real party, phone number or figure appears." : "Real workflow facts from FLO's setup. The data below is generated, so no real party, rate or figure appears.";
   h.insertAdjacentHTML("afterend", `<section class="flo"><h3>${title}</h3><ul>${n.map(x => `<li>${x}</li>`).join("")}</ul><div class="real">${foot}</div></section>`);
 }
 function reveal() {
@@ -35,10 +42,26 @@ function reveal() {
 }
 
 function mountNav(active) {
-  const links = PROJECTS.map(([k, n]) => `<a href="${ROOT}demos/${k}.html" class="${k === active ? "on" : ""}">${n}</a>`).join("");
+  const me = PAGES[active], g = me.group && GROUPS[me.group];
+  document.body.dataset.room = me.room;
+  const links = NAV.map(k => {
+    const p = PAGES[k], on = k === active || (g && g.pages.includes(k));
+    const title = p.group ? GROUPS[p.group].title : p.name;
+    return `<a href="${ROOT}demos/${k}.html" class="${on ? "on" : ""}" style="--dot:${ROOMS[p.room][1]}"><i></i>${title.replace("Planning", "").replace("Control", "")}</a>`;
+  }).join("");
   document.body.insertAdjacentHTML("afterbegin",
-    `<header class="topbar"><div class="wrap"><a class="brand" href="${ROOT}index.html">Vidhika Jain · <span>operations builds</span></a><nav>${links}</nav></div></header>`);
+    `<header class="topbar"><div class="wrap"><a class="brand" href="${ROOT}index.html"><i></i>Vidhika Jain <span>portfolio</span></a><nav>${links}</nav></div></header>`);
+  const h = $(".page-head");
+  if (h) {
+    const c = $(".crumb", h);
+    if (c) c.innerHTML = `<a href="${ROOT}index.html#${me.room}">\u2190 Portfolio</a><span class="room">${ROOMS[me.room][0]}</span>`;
+    if (g) h.insertAdjacentHTML("beforeend", `<div class="group-tabs" style="margin-top:14px">${g.pages.map(k => `<a href="${ROOT}demos/${k}.html" class="${k === active ? "on" : ""}">${PAGES[k].name}</a>`).join("")}</div>`);
+    const h1 = $("h1", h); if (h1 && g) h1.insertAdjacentHTML("beforebegin", `<div class="muted" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:6px">${g.title}</div>`);
+  }
   mountNote(active);
+  const order = ["08-whatsapp", "01-mcp", "05-rag", "02-reporting", "03-reconciliation", "04-po-monitor", "06-forecast", "07-inventory"], i = order.indexOf(active), nx = order[(i + 1) % order.length], pv = order[(i + order.length - 1) % order.length];
+  const f = document.querySelector("footer");
+  (f || document.body).insertAdjacentHTML(f ? "beforebegin" : "beforeend", `<div class="nextup"><a href="${ROOT}demos/${pv}.html">\u2190 ${PAGES[pv].name}</a><a href="${ROOT}index.html#${me.room}">Back to the map</a><a href="${ROOT}demos/${nx}.html">${PAGES[nx].name} \u2192</a></div>`);
 }
 async function loadJSON(p) { const r = await fetch(ROOT + "data/" + p); if (!r.ok) throw new Error(p); return r.json(); }
 
