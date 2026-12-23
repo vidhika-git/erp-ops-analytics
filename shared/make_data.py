@@ -25,8 +25,8 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 
 COMPANIES = {
     "company_a": dict(seed=11, scale=1.00, label="Company A (demo wholesale)"),
-    "company_b": dict(seed=22, scale=0.55, label="Company B (demo Mumbai branch)"),
-    "company_c": dict(seed=33, scale=0.30, label="Company C (demo roots label)"),
+    "company_b": dict(seed=22, scale=0.55, label="Company B (demo)"),
+    "company_c": dict(seed=33, scale=0.30, label="Company C (demo)"),
 }
 
 SCHEMA = """
