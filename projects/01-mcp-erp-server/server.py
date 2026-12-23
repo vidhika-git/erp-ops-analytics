@@ -18,8 +18,8 @@ from mcp.server.fastmcp import FastMCP
 DATA_DIR = Path(os.environ.get("ERP_DATA_DIR", Path(__file__).resolve().parent / ".." / ".." / "data")).resolve()
 COMPANIES = {
     "company_a": "Company A (demo wholesale) - DEFAULT",
-    "company_b": "Company B (demo Mumbai branch)",
-    "company_c": "Company C (demo roots label)",
+    "company_b": "Company B (demo)",
+    "company_c": "Company C (demo)",
 }
 DEFAULT = "company_a"
 MAX_ROWS = 500
@@ -27,8 +27,8 @@ MAX_ROWS = 500
 mcp = FastMCP(
     "erp-readonly",
     instructions=(
-        "Read-only access to the company ERP. Databases: company_a (DEFAULT), company_b = Mumbai branch, "
-        "company_c = roots label. Every tool takes an optional `company`. When the user names a company, pass it "
+        "Read-only access to the company ERP. Databases: company_a (DEFAULT), company_b = second demo company, "
+        "company_c = third demo company. Every tool takes an optional `company`. When the user names a company, pass it "
         "on EVERY call for that question and say which company the figures come from. "
         "Use list_tables / describe_table before querying. Data cannot be changed from here."
     ),
