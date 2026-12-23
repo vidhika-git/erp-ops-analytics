@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / ".." / ".." / "data"
 OUT = HERE / ".." / ".." / "site" / "data" / "po_monitor.json"
 TODAY = dt.date(2026, 12, 23)
-COMPANIES = {"company_a": "Company A", "company_b": "Company B (Mumbai)", "company_c": "Company C (Roots)"}
+COMPANIES = {"company_a": "Company A", "company_b": "Company B", "company_c": "Company C"}
 GRACE = 1
 STALE_DAYS = 120        # open and later than this = forgotten balance; reported separately, not chased
 LOOKBACK = 400          # days of PO history shown
